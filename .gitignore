@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+.wrangler/
+.dev.vars
+# raw phone recordings stay on your computer; only the converted voice/<lang>/*.ogg files are published
+voice/recordings/

@@ -1,0 +1,20 @@
+{
+  "name": "saqi-liwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saqi – the WhatsApp watering helper for Liwa date farms. Live weather + published date-palm research + worker buttons in 5 languages. No sensors.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node --test tests/backend.test.js tests/soak.test.js tests/relay.test.js tests/voice.test.js",
+    "test:browser": "node tools/build.js && node --test tests/frontend.test.js",
+    "test:all": "npm test && npm run test:browser",
+    "local": "node tools/build.js && node tests/serve.js",
+    "voice": "node tools/voice.js",
+    "relay:deploy": "cd relay && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
