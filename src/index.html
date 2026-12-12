@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saqi · ساقي — the right water for every date palm</title>
+<meta name="claude:search" content="Saqi is a watering helper for date-palm farms that works through WhatsApp. Owners set up their valves, see each day's watering minutes worked out from the weather, and follow the water saved on a dashboard with a chart. Workers get a simple phone page with big start and stop buttons, a countdown timer and five languages. It looks like a calm farm-management app in sand and palm-green colours; also called an irrigation scheduler or smart irrigation planner.">
+<meta name="description" content="Saqi tells Liwa date-farm workers on WhatsApp exactly how long to water each valve, from live weather and published date-palm research. No sensors. Text or voice, in 5 languages.">
+<meta name="theme-color" content="#1e6b43">
+<meta property="og:title" content="Saqi · ساقي — the right water for every date palm">
+<!-- Link preview picture: after deploying, put your GitHub username below and remove the comment marks, so WhatsApp shows the Saqi picture.
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/saqi-liwa/assets/og-image.png">
+-->
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Live weather + date-palm research + WhatsApp buttons in the worker's own language. No sensors.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--bg:#f5efe4;--card:#fff;--ink:#1d2a24;--ink2:#56635c;--line:#e2dacb;--green:#1e6b43;--green-ink:#fff;--green2:#e3f1e8;--blue:#1f6fd1;--blue2:#e6f0fc;--red:#c0392b;--red2:#fbe9e7;--amber:#9a5b00;--amber2:#fff1d6;--series-1:#257de0;--ref:#666;--grid:#ececec;--surface:#fff;--r:16px;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(40,50,30,.07);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101513;--card:#191f1c;--ink:#ecefed;--ink2:#a9b3ae;--line:#2b3531;--green:#5cbf86;--green-ink:#08130d;--green2:#1b3125;--blue:#6aa9f0;--blue2:#16283b;--red:#f0776c;--red2:#3a1b18;--amber:#f0b14a;--amber2:#382a11;--series-1:#338ced;--ref:#9c9c9c;--grid:#2c2c2c;--surface:#191919;color-scheme:dark}}:root[data-theme=dark]{--bg:#101513;--card:#191f1c;--ink:#ecefed;--ink2:#a9b3ae;--line:#2b3531;--green:#5cbf86;--green-ink:#08130d;--green2:#1b3125;--blue:#6aa9f0;--blue2:#16283b;--red:#f0776c;--red2:#3a1b18;--amber:#f0b14a;--amber2:#382a11;--series-1:#338ced;--ref:#9c9c9c;--grid:#2c2c2c;--surface:#191919;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Naskh Arabic","Noto Sans Devanagari","Noto Sans Bengali",Tahoma,sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:34px;height:34px;border-radius:9px;display:block;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.hero-art{width:clamp(200px,24vw,270px);height:auto;border-radius:30px;box-shadow:0 18px 44px rgba(11,26,44,.28);display:block}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}}
+.foot-mark{width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-inline-end:4px}
+.field textarea{min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;font:inherit;resize:vertical}
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+fieldset.field legend{font-weight:650;font-size:15px;padding:0;margin-bottom:6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.field .checks input,.check input{width:20px;height:20px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--green)}
+.fb{max-width:680px;margin:22px auto 10px}
+.fbtext{width:100%;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
+.brand small{font-weight:500;font-size:13px;color:var(--ink2)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;cursor:pointer;text-decoration:none;line-height:1.2;text-align:center}
+.btn:hover{border-color:var(--ink2)}
+.btn:focus-visible,.tab:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.stack>*+*{margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:clamp(28px,5.5vw,46px);letter-spacing:-.02em}
+h2{font-size:22px}
+h3{font-size:17px}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.hero{padding:42px 0 26px}
+.hero p{font-size:clamp(17px,2.2vw,20px);max-width:720px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:650;background:var(--green2);color:var(--green)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:650;background:var(--blue2);color:var(--blue)}
+.chip.ok{background:var(--green2);color:var(--green)}.chip.warn{background:var(--amber2);color:var(--amber)}.chip.bad{background:var(--red2);color:var(--red)}.chip.grey{background:color-mix(in srgb,var(--ink2) 14%,transparent);color:var(--ink2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.step b{display:block;font-size:17px;margin:6px 0 4px}
+.step .n{font-size:26px}
+.phone{max-width:360px;background:#e7ddd3;border-radius:22px;padding:14px;box-shadow:var(--shadow);background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:14px 14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phone{background-color:#0b141a}}:root[data-theme=dark] .phone{background-color:#0b141a}
+.bubble{background:#fff;color:#111;border-radius:12px;border-start-start-radius:4px;padding:9px 11px 6px;white-space:pre-wrap;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bubble{background:#202c33;color:#e9edef}}:root[data-theme=dark] .bubble{background:#202c33;color:#e9edef}
+.wabtns{display:grid;gap:4px;margin-top:4px}
+.wabtns span{display:block;background:#fff;color:#0a7cff;text-align:center;border-radius:10px;padding:8px;font-weight:600;font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wabtns span{background:#202c33;color:#53bdeb}}:root[data-theme=dark] .wabtns span{background:#202c33;color:#53bdeb}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:650;cursor:pointer;white-space:nowrap;min-height:40px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-weight:650;font-size:15px}
+.field input,.field select{min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:100%}
+.hint{font-size:13.5px;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:42px;font-size:15px}
+.seg button[aria-pressed="true"]{border-color:var(--green);background:var(--green2);color:var(--green);font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;line-height:1}
+.dots button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.valve{border-inline-start:6px solid var(--line)}
+.est{background:var(--blue2);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--ink2);font-size:14px}
+.run{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.run .big{font-size:34px;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0}
+.list>li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list>li:last-child{border-bottom:0}
+.banner{border-radius:12px;padding:10px 14px;background:var(--amber2);color:var(--amber);font-weight:600}
+.banner.blue{background:var(--blue2);color:var(--blue)}
+.banner.bad{background:var(--red2);color:var(--red)}
+.toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:50;font-weight:600}
+.qr{width:190px;max-width:100%;border-radius:12px;background:#fff;padding:6px}
+.codebox{font:800 34px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+details summary{cursor:pointer;font-weight:650;color:var(--blue)}
+.ex{font-size:14px;margin:8px 0 0;padding-inline-start:18px}
+.ex li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 9px;border-radius:8px;white-space:nowrap;z-index:5;transform:translate(-50%,-100%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+.legend i.line{height:2px;border-radius:0;vertical-align:3px;width:16px}
+footer{padding:30px 0 50px;color:var(--ink2);font-size:14px}
+/* worker page: big, simple, thumb-friendly */
+.wk .runcard{border-width:2px}
+.wk .dotbig{font-size:54px;line-height:1}
+.wk .mins{font-size:44px;font-weight:800;line-height:1}
+.wk .btn{min-height:64px;font-size:22px;border-radius:16px;width:100%}
+.wk .timer{font:800 58px/1 ui-monospace,Menlo,Consolas,monospace;text-align:center}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--series-1);width:0}
+.alarm{animation:pulse 1s infinite}
+@keyframes pulse{50%{background:var(--red2)}}
+@media (prefers-reduced-motion:reduce){.alarm{animation:none;background:var(--red2)}}
+.skip-link{position:absolute;inset-inline-start:8px;top:-60px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:60}
+.skip-link:focus{top:8px}
+@media (max-width:560px){.hide-sm{display:none}.card{padding:14px}.hero{padding-top:26px}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:70}
+.modal-box{max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.modal textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink)}
+@media print{body{background:#fff}body *{visibility:hidden}.printcard,.printcard *{visibility:visible}.printcard{position:absolute;left:0;top:0;box-shadow:none;border:2px solid #000;max-width:105mm;color:#000;background:#fff}.modal{background:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app" id="skip">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Saqi home"><img class="brand-mark" src="assets/icon-192.png" alt="" width="34" height="34"> Saqi <small class="hide-sm" id="brandSub"></small></a>
+  <span class="spacer"></span>
+  <nav class="row" id="nav"></nav>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer class="wrap noprint" id="foot"></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function () {
+"use strict";
+/* ======================= CONFIG — the only lines you change ======================= */
+var API_URL = "";   // your Apps Script web app address, ending in /exec   (empty = demo only)
+var REPO_URL = "";
+var TEAM_WHATSAPP = "";  // optional: the team's WhatsApp number that receives tester feedback when the backend is not connected, digits only, e.g. 971501234567  // optional: your GitHub repository, e.g. https://github.com/you/saqi-liwa
+/* ================================================================================ */
+
+/*@@SHARED@@*/
+
+/*@@QR@@*/
+
+var TZ = "Asia/Dubai";
+var LIWA = { lat: 23.1323, lon: 53.7966 };
+var PLACES = [
+  { key: "mez", en: "Mezaira'a, Liwa", ar: "مزيرعة، ليوا", lat: 23.1323, lon: 53.7966 },
+  { key: "mor", en: "Tal Moreeb, Liwa", ar: "تل مرعب، ليوا", lat: 22.9797, lon: 53.7862 },
+  { key: "mz", en: "Madinat Zayed", ar: "مدينة زايد", lat: 23.6522, lon: 53.6536 }
+];
+
+/* ------------------------------------------------------------------ owner interface text (EN / AR) */
+var UI = {
+  en: {
+    dir: "ltr", other: "عربي", brandSub: "watering helper for Liwa date farms", skip: "Skip to content",
+    home: "Home", myFarm: "My farm", demo: "Demo",
+    tagline: "The right water for every date palm, every day.",
+    sub: "No sensors. Saqi reads the live weather, works out each valve's minutes with published date-palm research, and tells your workers on WhatsApp — in text or voice, in their own language.",
+    create: "Set up my farm", open: "Open my farm", tryDemo: "Try the demo",
+    how: "How it works",
+    h1t: "Add your valves", h1: "Palms, drippers and the minutes you usually water. About two minutes.",
+    h2t: "Saqi reads the weather", h2: "Every morning it takes your farm's live evapotranspiration (ETo) from Open-Meteo.",
+    h3t: "Workers get one tap", h3: "“Open 🔵 for 42 minutes” → ▶️ START … ⏹️ STOP. Urdu, Hindi, Bengali, Arabic or English — text or voice.",
+    h4t: "You see the water saved", h4: "Litres used against your usual amount, an evening report, and an alert if a valve is left open.",
+    seeTitle: "What the worker gets on WhatsApp", seeNote: "This is the real message text Saqi sends. Tap a language.",
+    whyTitle: "Why it matters",
+    why1: "Sap-flow research in Abu Dhabi found date farms giving about three times the water the palms used.",
+    why2: "Groundwater is pumped far faster than the desert refills it, and it is getting saltier.",
+    why3: "Saqi needs no hardware: a phone the worker already has, and a free cloud setup.",
+    sources: "Formula and sources", weather: "Weather data by Open-Meteo.com (CC BY 4.0)",
+    demoNote: "The demo is an example farm on this device, with today's weather when the forecast can be reached.",
+    s1: "Farm", s2: "Valves", s3: "Check & create", next: "Next", back: "Back",
+    farmName: "Farm name", ownerName: "Owner name", ownerPhone: "Owner's WhatsApp number", phoneHint: "With country code, e.g. +971 50 123 4567",
+    email: "E-mail (for alerts when WhatsApp cannot reach you)", ownerLang: "Language of your messages", summaryTime: "Evening report at",
+    place: "Where is the farm?", useGps: "📍 Use my location", lat: "Latitude", lon: "Longitude", gpsFail: "Could not read your location — choose a place or type the numbers.",
+    ec: "Water salinity (EC, dS/m)", ecHelp: "Don't know? Choose the closest:", ecSweet: "Sweet (< 3)", ecSlight: "Slightly salty (3–8)", ecSalty: "Salty (8–15)", ecVery: "Very salty (> 15)",
+    tds: "Meter shows ppm (TDS)? EC ≈ ppm ÷ 640.", ecHigh: "Water above 10 dS/m can lower yields — Saqi adds extra water to wash the salt down.",
+    valve: "Valve", addValve: "＋ Add a valve", removeValve: "Remove", colour: "Colour tape on the valve", zoneName: "Name (optional)",
+    palms: "Number of palms", shade: "Palm size — shade at midday", spacing: "Distance between palms (metres)",
+    drippers: "Drippers per palm", lph: "Litres per hour of one dripper", lphHint: "Not sure? Keep 8. The worker's 10-minute water test on WhatsApp measures it.",
+    usual: "Minutes you usually water each day", usualHint: "Only used to show the water you save.",
+    start: "Start time", after: "Start after the previous valve finishes", worker: "Worker's WhatsApp (optional — otherwise all workers get it)",
+    estimate: "Today, with live weather: about {l} L per palm → {m} min", estUsual: "usual {u} min", stepdown: "Week 1 step-down: at least {m} min, never cut too fast",
+    estNoFlow: "Add drippers and litres per hour to see the minutes.",
+    moreThanUsual: "More than you usually give: palms with this much shade use more water on a day like today. If they stay healthy on less, choose a smaller size above.",
+    consent: "Workers join by sending Saqi a WhatsApp message themselves, and can leave any time.",
+    createBtn: "Create my farm", creating: "Creating…",
+    doneTitle: "✅ Your farm is ready", codeL: "Farm code", pinL: "Owner PIN", writeDown: "Write these down. The PIN is shown only once.",
+    joinOwner: "Open WhatsApp as the owner", joinOwnerHint: "Sends “OWNER {code} {pin}” to Saqi, so you get the evening report and alerts.",
+    inviteTitle: "Invite your workers", inviteHint: "The worker scans the code, presses send, and Saqi speaks his language.",
+    printCard: "🖨 Print a worker card", goDash: "Open the dashboard", demoMade: "Demo farm — saved on this device only.",
+    loginTitle: "Open my farm", code: "Farm code", pin: "PIN (6 digits)", login: "Open", noFarm: "No farm yet?",
+    tToday: "Today", tSavings: "Water saved", tTeam: "People", tProblems: "Problems", tFarm: "Farm",
+    logout: "Log out", paused: "⏸️ Paused today — no reminders.", pause: "⏸️ Pause today", resume: "▶️ Resume", refresh: "↻ Refresh",
+    updated: "Updated {t}", wxNow: "Now", wxToday: "Today", et0: "Palm water demand (ETo)", tmax: "Max", wind: "Wind", rain: "Rain",
+    src_live: "live forecast", src_cache: "saved forecast", src_climate: "monthly average — live weather unavailable",
+    st_planned: "Starts {t}", st_manual: "Not sent yet", st_wait: "After the previous valve", st_sent: "Sent {t} · waiting for START",
+    st_running: "Running · close at {t}", st_closing: "Past closing time ({t})", st_done: "Done · {m} min · {l} L", st_reported: "Reported · {m} min · {l} L",
+    st_skipped: "Not watered", st_missed: "Missed", st_rain: "Rain · no watering", st_unconfirmed: "No STOP received · not counted",
+    planLine: "{m} min · {l} L per palm", usualLine: "usual {m} min", by: "by {n}",
+    sendNow: "Send now", startB: "Start", stopB: "Stop", reportB: "Report minutes", skipB: "Skip today", whyB: "Why this amount?",
+    reportQ: "How many minutes did it run?", noRuns: "No waterings today. Add valves in the Farm tab.",
+    ex_et0: "Weather: ETo {e} mm today ({s})", ex_etc: "One palm uses 0.95 × shade {li} × {e} mm × {a} m² = {c} L",
+    ex_fac: "+ 25% safety + {k}% to wash salt = × {f} → {n} L", ex_rain: "− rain {r} L", ex_carry: "{c} L from yesterday",
+    ex_ramp: "Step-down floor: at least {r}% of usual", ex_min: "{p} L ÷ {q} L/min per palm = {m} min",
+    kSaved: "Water saved", kPct: "Less than usual", kDays: "Days counted", kUsed: "Water used",
+    chartTitle: "Water used per day vs. your usual amount (litres)", legUsed: "Used", legUsual: "Usual amount",
+    asTable: "Show as table", asChart: "Show chart", csv: "⬇ Download CSV", noHistory: "Savings appear after the first finished watering.",
+    savingsNote: "“Usual” = your usual minutes × the measured flow. Missed waterings and valves closed without STOP are not counted, so savings are never overstated.",
+    date: "Date", used: "Used (L)", usualT: "Usual (L)", savedT: "Saved (L)",
+    people: "People on Saqi", noPeople: "Nobody has joined yet. Share the invite — each person joins by sending one WhatsApp message.", owner: "Owner", workerR: "Worker", last: "Last message {t}", never: "No message yet",
+    reach: "🟢 Can receive messages now", noReach: "🟠 Must message Saqi first (WhatsApp 24-hour rule)", webOnly: "🌐 Web page only",
+    remove: "Remove", confirmRemove: "Remove {n} from Saqi?", invite: "Invite a worker on WhatsApp", inviteLang: "Worker's language",
+    fbLink: "💬 Tester feedback", fbHome: "💬 Tried Saqi? Tell us what you think", copy: "Copy link", copied: "Copied ✓", noWa: "WhatsApp is not connected yet — use a personal web page instead (below).",
+    webWorker: "Worker without WhatsApp", webWorkerHint: "A personal web page with the plan, START/STOP, a timer and an alarm.",
+    workerNameL: "Worker's name", add: "Add", ownerHow: "To get reports on WhatsApp, send Saqi: OWNER {code} and your PIN",
+    openB: "Open", noProblems: "No problems reported. 🎉", fixedL: "Fixed", markFixed: "Mark fixed", reopen: "Reopen",
+    mediaL: "📎 {m} forwarded to you", editFarm: "Farm and valves", saveB: "Save changes", savedOk: "Saved ✓",
+    tests: "Water tests", noTests: "No water tests yet. Workers start one from the WhatsApp menu.", newPin: "Make a new PIN",
+    newPinIs: "New PIN: {p} — write it down.", confirmPin: "Make a new PIN? The old one stops working.",
+    preview: "WhatsApp message preview", flowTest: "measured", flowOwner: "estimate",
+    errNet: "No connection to Saqi. Check the internet and try again.",
+    errWall: "The Saqi backend asks for a Google login. In Apps Script: Deploy → Manage deployments → Edit → Who has access: Anyone → Deploy.",
+    errBad: "Saqi's server sent an unexpected answer.", errSession: "Please open your farm again.",
+    demoBanner: "Demo · example farm on this device", demoLive: "today's weather is live", demoNoLive: "live weather can't be reached here, so Saqi uses the monthly average", demoReset: "Reset demo", workerDemo: "📱 See the worker's phone",
+    ok: "OK", cancel: "Cancel", close: "Close", printB: "🖨 Print", downloadB: "⬇ Download", csvTitle: "Water per day (CSV)", copyManual: "Copying is blocked here — select the text and copy it yourself:",
+    exampleData: "Example data — not a real farm", notConnected: "The Saqi backend is not connected yet, so this runs as a demo. See docs/SETUP.md.",
+    workerPage: "Open worker page", minutesW: "min", litresW: "L", palmsW: "palms", perPalm: "per palm", lpmW: "L/min per palm"
+  },
+  ar: {
+    dir: "rtl", other: "English", brandSub: "مساعد الري لمزارع النخيل في ليوا", skip: "انتقل إلى المحتوى",
+    home: "الرئيسية", myFarm: "مزرعتي", demo: "تجربة",
+    tagline: "الماء المناسب لكل نخلة، كل يوم.",
+    sub: "بدون حساسات. يقرأ ساقي الطقس المباشر، ويحسب دقائق كل محبس من أبحاث النخيل المنشورة، ويخبر العمال على واتساب — كتابةً أو صوتًا، وبلغتهم.",
+    create: "سجّل مزرعتي", open: "افتح مزرعتي", tryDemo: "جرّب النسخة التجريبية",
+    how: "كيف يعمل",
+    h1t: "أضف المحابس", h1: "عدد النخيل، والنقّاطات، والدقائق المعتادة. حوالي دقيقتين.",
+    h2t: "ساقي يقرأ الطقس", h2: "كل صباح يأخذ التبخر-نتح المرجعي (ETo) لمزرعتك من Open-Meteo.",
+    h3t: "العامل يضغط زرًا واحدًا", h3: "«افتح 🔵 لمدة 42 دقيقة» ← ▶️ ابدأ … ⏹️ إيقاف. بالأردية والهندية والبنغالية والعربية والإنجليزية — كتابةً أو صوتًا.",
+    h4t: "ترى الماء الموفَّر", h4: "اللترات المستخدمة مقارنة بالمعتاد، وتقرير مسائي، وتنبيه إذا بقي محبس مفتوحًا.",
+    seeTitle: "ما يصل العامل على واتساب", seeNote: "هذا نص الرسالة الحقيقي الذي يرسله ساقي. اختر لغة.",
+    whyTitle: "لماذا هذا مهم",
+    why1: "وجدت أبحاث تدفّق العصارة في أبوظبي أن مزارع النخيل تعطي نحو ثلاثة أضعاف ما يستهلكه النخيل.",
+    why2: "المياه الجوفية تُضخ أسرع بكثير مما تتجدد في الصحراء، وتزداد ملوحة.",
+    why3: "ساقي لا يحتاج أجهزة: هاتف يملكه العامل أصلًا، وإعداد سحابي مجاني.",
+    sources: "المعادلة والمصادر", weather: "بيانات الطقس: Open-Meteo.com · CC BY 4.0",
+    demoNote: "النسخة التجريبية مزرعة مثال على جهازك، مع طقس اليوم عندما تكون التوقعات متاحة.",
+    s1: "المزرعة", s2: "المحابس", s3: "مراجعة وإنشاء", next: "التالي", back: "رجوع",
+    farmName: "اسم المزرعة", ownerName: "اسم المالك", ownerPhone: "رقم واتساب المالك", phoneHint: "مع رمز الدولة، مثل ‎+971 50 123 4567",
+    email: "البريد الإلكتروني (للتنبيهات عندما لا يصلك واتساب)", ownerLang: "لغة رسائلك", summaryTime: "وقت التقرير المسائي",
+    place: "أين تقع المزرعة؟", useGps: "📍 استخدم موقعي", lat: "خط العرض", lon: "خط الطول", gpsFail: "تعذّر قراءة موقعك — اختر مكانًا أو اكتب الأرقام.",
+    ec: "ملوحة الماء (EC، ديسي سيمنز/م)", ecHelp: "لا تعرف؟ اختر الأقرب:", ecSweet: "عذب (أقل من 3)", ecSlight: "قليل الملوحة (3–8)", ecSalty: "مالح (8–15)", ecVery: "مالح جدًا (أكثر من 15)",
+    tds: "الجهاز يعرض ppm (TDS)؟ EC ≈ ppm ÷ 640.", ecHigh: "الماء فوق 10 ديسي سيمنز/م قد يقلل الإنتاج — يضيف ساقي ماءً إضافيًا لغسل الملح.",
+    valve: "محبس", addValve: "＋ أضف محبسًا", removeValve: "حذف", colour: "لون الشريط على المحبس", zoneName: "الاسم (اختياري)",
+    palms: "عدد النخيل", shade: "حجم النخيل — الظل وقت الظهر", spacing: "المسافة بين النخيل (متر)",
+    drippers: "النقّاطات لكل نخلة", lph: "لترات الساعة للنقّاط الواحد", lphHint: "غير متأكد؟ اترك 8. اختبار الماء على واتساب (10 دقائق) يقيسه.",
+    usual: "الدقائق التي تسقي بها عادةً كل يوم", usualHint: "تُستخدم فقط لإظهار الماء الموفَّر.",
+    start: "وقت البدء", after: "يبدأ بعد انتهاء المحبس السابق", worker: "واتساب العامل (اختياري — وإلا تصل لكل العمال)",
+    estimate: "اليوم، مع الطقس المباشر: حوالي {l} لتر لكل نخلة ← {m} دقيقة", estUsual: "المعتاد {u} دقيقة", stepdown: "تخفيض تدريجي في الأسبوع الأول: {m} دقيقة على الأقل، بلا قطع مفاجئ",
+    estNoFlow: "أضف النقّاطات ولترات الساعة لترى الدقائق.",
+    moreThanUsual: "أكثر مما تعطيه عادةً: النخيل بهذا الظل يستهلك ماءً أكثر في يوم كهذا. إذا بقي بصحة جيدة بأقل، اختر حجمًا أصغر في الأعلى.",
+    consent: "ينضم العمال بأنفسهم بإرسال رسالة واتساب إلى ساقي، ويمكنهم الخروج في أي وقت.",
+    createBtn: "أنشئ مزرعتي", creating: "جارٍ الإنشاء…",
+    doneTitle: "✅ مزرعتك جاهزة", codeL: "رمز المزرعة", pinL: "الرقم السري للمالك", writeDown: "اكتبهما. الرقم السري يظهر مرة واحدة فقط.",
+    joinOwner: "افتح واتساب كمالك", joinOwnerHint: "يرسل «OWNER {code} {pin}» إلى ساقي لتصلك التقارير والتنبيهات.",
+    inviteTitle: "ادعُ العمال", inviteHint: "يمسح العامل الرمز، ويضغط إرسال، ويكلمه ساقي بلغته.",
+    printCard: "🖨 اطبع بطاقة العامل", goDash: "افتح لوحة التحكم", demoMade: "مزرعة تجريبية — محفوظة على هذا الجهاز فقط.",
+    loginTitle: "افتح مزرعتي", code: "رمز المزرعة", pin: "الرقم السري (6 أرقام)", login: "افتح", noFarm: "ليس لديك مزرعة بعد؟",
+    tToday: "اليوم", tSavings: "الماء الموفَّر", tTeam: "الأشخاص", tProblems: "المشاكل", tFarm: "المزرعة",
+    logout: "خروج", paused: "⏸️ متوقف اليوم — لا تذكيرات.", pause: "⏸️ أوقف اليوم", resume: "▶️ استئناف", refresh: "↻ تحديث",
+    updated: "حُدّث {t}", wxNow: "الآن", wxToday: "اليوم", et0: "حاجة النخيل للماء – ETo", tmax: "العظمى", wind: "الرياح", rain: "المطر",
+    src_live: "توقعات مباشرة", src_cache: "توقعات محفوظة", src_climate: "متوسط الشهر — الطقس المباشر غير متاح",
+    st_planned: "يبدأ {t}", st_manual: "لم يُرسل بعد", st_wait: "بعد المحبس السابق", st_sent: "أُرسل {t} · بانتظار ابدأ",
+    st_running: "يعمل · أغلق الساعة {t}", st_closing: "تجاوز وقت الإغلاق ({t})", st_done: "تم · {m} دقيقة · {l} لتر", st_reported: "مُبلَّغ · {m} دقيقة · {l} لتر",
+    st_skipped: "بدون ري", st_missed: "فات", st_rain: "مطر · بدون ري", st_unconfirmed: "لم يصل إيقاف · لا يُحتسب",
+    planLine: "{m} دقيقة · {l} لتر لكل نخلة", usualLine: "المعتاد {m} دقيقة", by: "بواسطة {n}",
+    sendNow: "أرسل الآن", startB: "ابدأ", stopB: "إيقاف", reportB: "أبلغ بالدقائق", skipB: "تخطَّ اليوم", whyB: "لماذا هذه الكمية؟",
+    reportQ: "كم دقيقة اشتغل؟", noRuns: "لا ري اليوم. أضف المحابس من تبويب المزرعة.",
+    ex_et0: "الطقس: ETo ‏{e} ملم اليوم ({s})", ex_etc: "النخلة تستهلك 0.95 × الظل {li} × {e} ملم × {a} م² = {c} لتر",
+    ex_fac: "+ 25% أمان + {k}% لغسل الملح = × {f} ← {n} لتر", ex_rain: "− المطر {r} لتر", ex_carry: "{c} لتر من أمس",
+    ex_ramp: "حد التخفيض التدريجي: {r}% من المعتاد على الأقل", ex_min: "{p} لتر ÷ {q} لتر/دقيقة لكل نخلة = {m} دقيقة",
+    kSaved: "الماء الموفَّر", kPct: "أقل من المعتاد", kDays: "أيام محسوبة", kUsed: "الماء المستخدم",
+    chartTitle: "الماء المستخدم يوميًا مقارنة بكميتك المعتادة (لتر)", legUsed: "المستخدم", legUsual: "الكمية المعتادة",
+    asTable: "اعرض كجدول", asChart: "اعرض الرسم", csv: "⬇ تنزيل CSV", noHistory: "يظهر التوفير بعد أول ري مكتمل.",
+    savingsNote: "«المعتاد» = دقائقك المعتادة × التدفق المقاس. لا يُحتسب الري الفائت ولا المحابس التي أُغلقت دون إيقاف، فلا يُبالغ في التوفير أبدًا.",
+    date: "التاريخ", used: "المستخدم (لتر)", usualT: "المعتاد (لتر)", savedT: "الموفَّر (لتر)",
+    people: "الأشخاص في ساقي", noPeople: "لم ينضم أحد بعد. شارك الدعوة — ينضم كل شخص بإرسال رسالة واتساب واحدة.", owner: "المالك", workerR: "عامل", last: "آخر رسالة {t}", never: "لا رسائل بعد",
+    reach: "🟢 يمكنه استقبال الرسائل الآن", noReach: "🟠 يجب أن يراسل ساقي أولًا (قاعدة 24 ساعة في واتساب)", webOnly: "🌐 صفحة ويب فقط",
+    remove: "حذف", confirmRemove: "حذف {n} من ساقي؟", invite: "ادعُ عاملًا على واتساب", inviteLang: "لغة العامل",
+    fbLink: "💬 رأي المختبِر", fbHome: "💬 جرّبت ساقي؟ شاركنا رأيك", copy: "انسخ الرابط", copied: "تم النسخ ✓", noWa: "واتساب غير متصل بعد — استخدم صفحة ويب شخصية بدلًا منه (بالأسفل).",
+    webWorker: "عامل بدون واتساب", webWorkerHint: "صفحة ويب شخصية فيها الخطة، ابدأ/إيقاف، مؤقت وتنبيه.",
+    workerNameL: "اسم العامل", add: "أضف", ownerHow: "لتصلك التقارير على واتساب، أرسل إلى ساقي: OWNER {code} ثم رقمك السري",
+    openB: "افتح", noProblems: "لا توجد مشاكل. 🎉", fixedL: "تم الإصلاح", markFixed: "تم الإصلاح", reopen: "أعد الفتح",
+    mediaL: "📎 أُرسل لك {m}", editFarm: "المزرعة والمحابس", saveB: "احفظ التغييرات", savedOk: "تم الحفظ ✓",
+    tests: "اختبارات الماء", noTests: "لا توجد اختبارات بعد. يبدأها العامل من قائمة واتساب.", newPin: "أنشئ رقمًا سريًا جديدًا",
+    newPinIs: "الرقم السري الجديد: {p} — اكتبه.", confirmPin: "إنشاء رقم سري جديد؟ القديم سيتوقف.",
+    preview: "معاينة رسالة واتساب", flowTest: "مقاس", flowOwner: "تقدير",
+    errNet: "لا يوجد اتصال بساقي. تحقق من الإنترنت وحاول مرة أخرى.",
+    errWall: "خادم ساقي يطلب تسجيل دخول Google. في Apps Script: Deploy ← Manage deployments ← Edit ← Who has access: Anyone ← Deploy.",
+    errBad: "أرسل خادم ساقي ردًا غير متوقع.", errSession: "افتح مزرعتك مرة أخرى.",
+    demoBanner: "تجربة · مزرعة مثال على هذا الجهاز", demoLive: "طقس اليوم مباشر", demoNoLive: "الطقس المباشر غير متاح هنا، فيستخدم ساقي متوسط الشهر", demoReset: "أعد ضبط التجربة", workerDemo: "📱 شاهد هاتف العامل",
+    ok: "تم", cancel: "إلغاء", close: "إغلاق", printB: "🖨 طباعة", downloadB: "⬇ تنزيل", csvTitle: "الماء اليومي (CSV)", copyManual: "النسخ غير مسموح هنا — حدّد النص وانسخه بنفسك:",
+    exampleData: "بيانات مثال — ليست مزرعة حقيقية", notConnected: "خادم ساقي غير متصل بعد، لذلك تعمل الصفحة كتجربة. راجع docs/SETUP.md.",
+    workerPage: "افتح صفحة العامل", minutesW: "دقيقة", litresW: "لتر", palmsW: "نخلة", perPalm: "لكل نخلة", lpmW: "لتر/دقيقة لكل نخلة"
+  }
+};
+/* worker page text that is not already in the WhatsApp messages (SQ_T) */
+var WUI = {
+  en: { fb: "💬 Give feedback", title: "Today's watering", starts: "Starts at {t}", closes: "Close at {t}", left: "Time left", closeNow: "Close the valve now!", read: "🔊 Read aloud",
+    offline: "No internet — showing the last saved plan.", keep: "Keep this page open for the alarm — or use the WhatsApp reminders.", bad: "This link is not valid any more. Ask the farm owner for a new one.",
+    noWater: "No watering today", notWatered: "Not watered today", missed: "Missed", waiting: "Waiting for START", sec: "sec", back: "← Back", valve: "Valve" },
+  ar: { fb: "💬 شاركنا رأيك", title: "ري اليوم", starts: "يبدأ الساعة {t}", closes: "أغلق الساعة {t}", left: "الوقت المتبقي", closeNow: "أغلق المحبس الآن!", read: "🔊 اقرأ بصوت",
+    offline: "لا يوجد إنترنت – أعرض آخر خطة محفوظة.", keep: "أبقِ الصفحة مفتوحة لسماع التنبيه – أو استخدم تذكيرات واتساب.", bad: "هذا الرابط لم يعد صالحًا. اطلب رابطًا جديدًا من صاحب المزرعة.",
+    noWater: "لا ري اليوم", notWatered: "بدون ري اليوم", missed: "لم يُسقَ", waiting: "بانتظار ابدأ", sec: "ثانية", back: "→ رجوع", valve: "المحبس" },
+  ur: { fb: "💬 اپنی رائے دیں", title: "آج کا پانی", starts: "{t} پر شروع", closes: "{t} پر بند کریں", left: "باقی وقت", closeNow: "ابھی والو بند کریں!", read: "🔊 آواز میں سنیں",
+    offline: "انٹرنیٹ نہیں – آخری محفوظ پلان دکھا رہا ہوں۔", keep: "الارم کے لیے یہ صفحہ کھلا رکھیں – یا واٹس ایپ یاد دہانی استعمال کریں۔", bad: "یہ لنک اب درست نہیں۔ مالک سے نیا لنک لیں۔",
+    noWater: "آج پانی نہیں دینا", notWatered: "آج پانی نہیں دیا گیا", missed: "رہ گیا", waiting: "شروع کا انتظار", sec: "سیکنڈ", back: "→ واپس", valve: "والو" },
+  hi: { fb: "💬 अपनी राय दें", title: "आज का पानी", starts: "{t} पर शुरू", closes: "{t} पर बंद करें", left: "बचा हुआ समय", closeNow: "अभी वाल्व बंद करें!", read: "🔊 सुनें",
+    offline: "इंटरनेट नहीं – आख़िरी सेव किया प्लान दिखा रहा हूँ।", keep: "अलार्म के लिए यह पेज खुला रखें – या व्हाट्सऐप रिमाइंडर इस्तेमाल करें।", bad: "यह लिंक अब मान्य नहीं है। मालिक से नया लिंक लें।",
+    noWater: "आज पानी नहीं देना", notWatered: "आज पानी नहीं दिया गया", missed: "छूट गया", waiting: "शुरू का इंतज़ार", sec: "सेकंड", back: "← वापस", valve: "वाल्व" },
+  bn: { fb: "💬 মতামত দিন", title: "আজকের পানি", starts: "{t}-এ শুরু", closes: "{t}-এ বন্ধ করুন", left: "বাকি সময়", closeNow: "এখনই ভাল্ব বন্ধ করুন!", read: "🔊 শুনুন",
+    offline: "ইন্টারনেট নেই – সর্বশেষ সংরক্ষিত পরিকল্পনা দেখাচ্ছি।", keep: "অ্যালার্মের জন্য এই পাতাটি খোলা রাখুন – অথবা হোয়াটসঅ্যাপ রিমাইন্ডার ব্যবহার করুন।", bad: "এই লিংকটি আর কাজ করে না। মালিকের কাছ থেকে নতুন লিংক নিন।",
+    noWater: "আজ পানি দিতে হবে না", notWatered: "আজ পানি দেওয়া হয়নি", missed: "বাদ পড়েছে", waiting: "শুরুর অপেক্ষায়", sec: "সেকেন্ড", back: "← ফিরে যান", valve: "ভাল্ব" }
+};
+
+/* ------------------------------------------------------------------ helpers */
+var S = { lang: "en", wlang: "en", demo: false, session: null, data: null, tab: "today", wx: null, timers: [], ping: null, setup: null, chartTable: false };
+function $(sel, el) { return (el || document).querySelector(sel); }
+function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+function fill(s, v) { return String(s).replace(/\{(\w+)\}/g, function (a, k) { return v && v[k] != null ? v[k] : ""; }); }
+function t(k, v) { var s = (UI[S.lang] || UI.en)[k]; if (s == null) s = UI.en[k]; return s == null ? k : fill(s, v); }
+function wt(k, v) { var s = (WUI[S.wlang] || WUI.en)[k]; if (s == null) s = WUI.en[k]; return fill(s, v); }
+/* browser storage, with an in-memory fallback for browsers or embedded viewers that block it */
+var MEM = {}, MEMONLY = false;
+function store(k, v) {
+  if (!MEMONLY) try {
+    if (v === undefined) { var x = localStorage.getItem(k); return x ? JSON.parse(x) : null; }
+    if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v));
+    return v;
+  } catch (e) { MEMONLY = true; }
+  if (v === undefined) return MEM[k] ? JSON.parse(MEM[k]) : null;
+  if (v === null) delete MEM[k]; else MEM[k] = JSON.stringify(v);
+  return v;
+}
+function n0(x) { return sqNum_(x); }
+function waMd(s) { return esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>"); }
+function plain(s) { return String(s).replace(/\*/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, "").replace(/·/g, ",").replace(/\s+\n/g, "\n").trim(); }
+function dubai(ms) { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return { date: p.year + "-" + p.month + "-" + p.day, h: Number(p.hour), m: Number(p.minute) }; }
+function clock(ms, L) { if (!ms) return "—"; var d = dubai(ms); return sqClock_(d.h, d.m, L || S.lang); }
+function todayStr() { return dubai(Date.now()).date; }
+function hmToMs(date, hm) { var p = date.split("-"), q = hm.split(":"); return Date.UTC(+p[0], +p[1] - 1, +p[2], +q[0] - 4, +q[1]); }
+function toast(msg) { var el = $("#toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 3500); }
+/* in-page dialogs: browser pop-ups (prompt, confirm, alert) are blocked in some viewers */
+function dialog(html, buttons) {
+  return new Promise(function (resolve) {
+    var wrap = document.createElement("div"), back = document.activeElement;
+    wrap.className = "modal"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true");
+    wrap.innerHTML = '<div class="card stack modal-box">' + html + '<div class="row" style="justify-content:flex-end">' + buttons.map(function (b, i) { return '<button type="button" class="btn ' + (b.cls || "") + '" data-mi="' + i + '">' + esc(b.label) + "</button>"; }).join("") + "</div></div>";
+    document.body.appendChild(wrap);
+    var inp = wrap.querySelector("input:not([readonly]),textarea:not([readonly])"), ro = wrap.querySelector("[readonly]");
+    (inp || wrap.querySelector("[data-mi='" + (buttons.length - 1) + "']")).focus();
+    if (ro && !inp) try { ro.select(); } catch (e) { /* fine */ }
+    function close(v) { var val = inp ? inp.value : null; wrap.remove(); try { if (back && back.focus) back.focus(); } catch (e) { /* fine */ } resolve({ value: v, input: val }); }
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-mi]");
+      if (b) { var spec = buttons[Number(b.getAttribute("data-mi"))]; if (spec.run) spec.run(wrap); if (!spec.keep) close(spec.value); }
+      else if (e.target === wrap) close(null);
+    });
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") close(null); else if (e.key === "Enter" && inp && inp.tagName === "INPUT") { e.preventDefault(); close(buttons[buttons.length - 1].value); } });
+  });
+}
+function copyText(txt, field) {
+  var manual = function () {
+    if (field) { field.focus(); field.select(); toast(t("copyManual")); return; }
+    dialog("<p>" + esc(t("copyManual")) + '</p><textarea readonly dir="ltr" style="min-height:70px">' + esc(txt) + "</textarea>", [{ label: t("ok"), value: 1, cls: "primary" }]);
+  };
+  try { (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject(new Error("no clipboard"))).then(function () { toast(t("copied")); }, manual); } catch (e) { manual(); }
+}
+/* inside an embedded viewer (an iframe), downloads and printing are usually not allowed: don't offer them there */
+var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+function clearTimers() { S.timers.forEach(function (x) { clearInterval(x); clearTimeout(x); }); S.timers = []; }
+function setLang(L) { S.lang = UI[L] ? L : "en"; store("saqi_lang", S.lang); document.documentElement.lang = S.lang; document.documentElement.dir = UI[S.lang].dir; }
+function colourOf(c) { return sqColour_(c); }
+function zoneLabel(z, L) { return sqZoneLabel_({ colour: z.colour, zone_name: z.zone_name || z.name }, L || S.lang); }
+function repoLink(path) { return REPO_URL ? REPO_URL.replace(/\/$/, "") + "/blob/main/" + path : path; }
+
+/* talking to the backend (or to the built-in demo) */
+function api(action, body) {
+  if (S.demo || !API_URL) return new Promise(function (res, rej) { try { var out = Demo.api(action, body || {}); if (out.ok) res(out); else rej(new Error(out.error)); } catch (e) { rej(e); } });
+  return apiLive(action, body);
+}
+function apiLive(action, body) {
+  var ctl = typeof AbortController !== "undefined" ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+  return fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: action }, body || {})), redirect: "follow", signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.text(); }, function () { throw new Error(t("errNet")); })
+    .then(function (txt) {
+      clearTimeout(timer);
+      var j = null;
+      try { j = JSON.parse(txt); } catch (e) { throw new Error(/accounts\.google\.com|ServiceLogin|<title>Sign in/i.test(txt) ? t("errWall") : t("errBad")); }
+      if (!j || !j.ok) { var er = new Error((j && j.error) || t("errBad")); er.api = true; throw er; }
+      return j;
+    });
+}
+
+/* ------------------------------------------------------------------ live weather in the browser (Open-Meteo) */
+function weather(lat, lon) {
+  var key = "saqi_wx_" + Number(lat).toFixed(2) + "_" + Number(lon).toFixed(2), hit = store(key);
+  if (hit && Date.now() - hit.at < 30 * 60000) return Promise.resolve(hit.d);
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + Number(lat).toFixed(4) + "&longitude=" + Number(lon).toFixed(4) +
+    "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=et0_fao_evapotranspiration,temperature_2m_max,wind_speed_10m_max,precipitation_sum&timezone=Asia%2FDubai&forecast_days=7";
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error("weather " + r.status); return r.json(); })
+    .then(function (d) { store(key, { at: Date.now(), d: d }); return d; })
+    .catch(function () { return hit ? hit.d : null; });
+}
+function wxToday(d) {
+  var today = todayStr(), month = Number(today.slice(5, 7));
+  if (d && d.daily && d.daily.time) { var i = d.daily.time.indexOf(today); if (i >= 0 && d.daily.et0_fao_evapotranspiration[i] != null) return { et0: d.daily.et0_fao_evapotranspiration[i], tmax: d.daily.temperature_2m_max[i], wind: d.daily.wind_speed_10m_max[i], rain: d.daily.precipitation_sum[i] || 0, src: "live" }; }
+  return { et0: SQ_ET0_MONTH[month - 1], tmax: null, wind: null, rain: 0, src: "climate" };
+}
+
+/* ------------------------------------------------------------------ the built-in demo (same answers as the real backend) */
+var Demo = (function () {
+  var KEY = "saqi_demo_v1";
+  function seeded(n) { var x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); }
+  function fresh() {
+    var created = dubai(Date.now() - 24 * 86400000).date;
+    return {
+      farm: { code: "DEMO1", farm_name: "Demo farm · مزرعة تجريبية", owner_name: "Owner (example)", owner_phone: "971500000000", owner_email: "", lat: LIWA.lat, lon: LIWA.lon, place: "Mezaira'a, Liwa", water_ec: 6, owner_lang: S.lang, summary_time: "19:00", paused: false, created: created },
+      zones: [
+        { zone_id: "Z1", zone_name: "North", colour: "blue", palms: 120, shade: 0.3, row_m: 8, palm_m: 8, drippers: 4, dripper_lph: 8, flow_source: "test", usual_min: 480, start_time: "05:30", worker_phone: "" },
+        { zone_id: "Z2", zone_name: "South", colour: "red", palms: 80, shade: 0.5, row_m: 8, palm_m: 8, drippers: 2, dripper_lph: 60, flow_source: "owner", usual_min: 150, start_time: "", worker_phone: "" },
+        { zone_id: "Z3", zone_name: "Offshoots", colour: "green", palms: 60, shade: 0.1, row_m: 6, palm_m: 6, drippers: 2, dripper_lph: 8, flow_source: "owner", usual_min: 240, start_time: "16:30", worker_phone: "" }
+      ],
+      contacts: [
+        { id: "971500000000", phone: "971500000000", role: "owner", name: "Owner (example)", lang: "ar", mode: "text", last_in: Date.now() - 3 * 3600000, reachable: true, web: false, token: "" },
+        { id: "923000000000", phone: "923000000000", role: "worker", name: "Raju (example)", lang: "ur", mode: "both", last_in: Date.now() - 20 * 3600000, reachable: true, web: false, token: "demo-worker-1" },
+        { id: "8801700000000", phone: "8801700000000", role: "worker", name: "Rahim (example)", lang: "bn", mode: "voice", last_in: Date.now() - 30 * 3600000, reachable: false, web: false, token: "demo-worker-2" }
+      ],
+      runs: [], history: [], problems: [{ id: "P1", at: Date.now() - 26 * 3600000, zone_id: "Z2", kind: "block", text: "", media: "image", status: "fixed", by: "Raju (example)" }],
+      tests: [{ at: Date.now() - 5 * 86400000, zone_id: "Z1", litres: 1.5, seconds: 675, dripper_lph: 8, via: "whatsapp" }], day: ""
+    };
+  }
+  function lpm(z) { return Number(z.drippers) * Number(z.dripper_lph) / 60; }
+  function plan(st, z, w, day, rampDay) {
+    var p = sqPlan_({ et0: w.et0, rain: w.rain, ec: st.farm.water_ec, li: z.shade, area: z.row_m * z.palm_m, lpm: lpm(z), usualL: z.usual_min * lpm(z), rampDay: rampDay });
+    return p;
+  }
+  function build(st, w) {
+    var today = todayStr();
+    if (st.day === today && st.runs.length) return;
+    st.day = today; st.runs = [];
+    var created = st.farm.created, prevDue = 0;
+    st.zones.forEach(function (z, i) {
+      var rampDay = Math.round((Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10)) - Date.UTC(+created.slice(0, 4), +created.slice(5, 7) - 1, +created.slice(8, 10))) / 86400000);
+      var p = plan(st, z, w, today, rampDay), start = z.start_time, notify = start ? hmToMs(today, start) : (prevDue ? prevDue + 5 * 60000 : hmToMs(today, "06:00"));
+      prevDue = notify + (p.minutes || 0) * 60000;
+      st.runs.push({ run_id: "R-" + z.zone_id, date: today, zone_id: z.zone_id, zone: { name: z.zone_name, colour: z.colour }, status: p.skip ? "rain" : "planned", palms: z.palms, lpm: lpm(z), et0: w.et0, tmax: w.tmax, wind: w.wind, rain: w.rain, weather_src: w.src,
+        need_l_palm: p.needL, carry_l_palm: p.carryL, plan_l_palm: p.planL, plan_min: p.minutes || 0, plan_l: Math.round(p.planL * z.palms), usual_min: z.usual_min, usual_l: Math.round(z.usual_min * lpm(z) * z.palms),
+        notify_at: notify, sent_at: null, started_at: null, due_at: null, stopped_at: null, actual_min: "", actual_l: "", source: "", started_by: "", flags: p.skip ? "skipday" : "", note: p.notes.join(",") });
+    });
+    // 3 weeks of EXAMPLE history so the charts have something to show (labelled as example data everywhere)
+    st.history = [];
+    for (var d = 21; d >= 1; d--) {
+      var date = dubai(Date.now() - d * 86400000).date, mo = Number(date.slice(5, 7)), used = 0, usual = 0;
+      st.zones.forEach(function (z, k) {
+        var e = SQ_ET0_MONTH[mo - 1] * (0.9 + 0.2 * seeded(d * 7 + k)), p = plan(st, z, { et0: e, rain: 0 }, date, 21 - d);
+        usual += Math.round(z.usual_min * lpm(z) * z.palms); used += Math.round(p.planL * z.palms * (0.96 + 0.08 * seeded(d * 13 + k)));
+      });
+      st.history.push({ date: date, used: used, usual: usual, saved: usual - used, done: 3, total: 3, missed: 0 });
+    }
+  }
+  function tickRuns(st) {
+    var now = Date.now();
+    st.runs.forEach(function (r) {
+      if (r.status === "planned" && r.notify_at && now >= r.notify_at && !st.farm.paused) { r.status = "sent"; r.sent_at = r.notify_at; }
+      if (r.status === "running" && now >= r.due_at) r.status = "closing";
+    });
+  }
+  function totals(st) {
+    var h = st.history.slice(), today = todayStr(), u = 0, us = 0, done = 0;
+    st.runs.forEach(function (r) { if ((r.status === "done" || r.status === "reported" || r.status === "rain") && r.usual_l > 0) { u += Number(r.actual_l) || 0; us += r.usual_l; done++; } });
+    if (done) h.push({ date: today, used: u, usual: us, saved: us - u, done: done, total: st.runs.length, missed: 0 });
+    var tot = h.reduce(function (a, x) { if (x.usual > 0) { a.used += x.used; a.usual += x.usual; a.days++; } return a; }, { used: 0, usual: 0, days: 0 });
+    tot.saved = tot.usual - tot.used; tot.pct = tot.usual ? Math.round(100 * tot.saved / tot.usual) : 0;
+    return { history: h, totals: tot };
+  }
+  function load() { var st = store(KEY); if (!st || !st.farm) st = fresh(); return st; }
+  function save(st) { store(KEY, st); }
+  function finish(r, mins, src) { r.actual_min = Math.max(0, Math.round(mins)); r.actual_l = Math.round(r.actual_min * r.lpm * r.palms); r.stopped_at = Date.now(); r.source = src; r.status = src === "reported" ? "reported" : "done"; }
+  var lastWx = null;
+  return {
+    reset: function () { store(KEY, null); },
+    prepare: function () { return weather(LIWA.lat, LIWA.lon).then(function (d) { lastWx = d; var st = load(); build(st, wxToday(d)); save(st); }); },
+    api: function (a, b) {
+      var st = load(); build(st, wxToday(lastWx)); tickRuns(st);
+      var r = b.run ? st.runs.filter(function (x) { return x.run_id === b.run; })[0] : null, out = { ok: true };
+      if (a === "ping") out = { ok: true, demo: true, whatsapp: false, number: "", signup: true };
+      else if (a === "login" || a === "createFarm") { if (a === "createFarm") { st = fresh(); st.farm.farm_name = (b.farm && b.farm.farm_name) || st.farm.farm_name; if (b.zones && b.zones.length) st.zones = b.zones.map(function (z, i) { return Object.assign({}, z, { zone_id: "Z" + (i + 1), flow_source: "owner" }); }); st.day = ""; build(st, wxToday(lastWx)); } out = { ok: true, code: "DEMO1", pin: "000000", token: "demo", links: { join: "", owner: "", joinLang: {} } }; }
+      else if (a === "dashboard") { var tt = totals(st); out = { ok: true, demo: true, now: Date.now(), today: todayStr(), farm: st.farm, zones: st.zones.map(function (z) { return Object.assign({ lpm: lpm(z) }, z); }), contacts: st.contacts, runs: st.runs, demoLive: wxToday(lastWx).src === "live", history: tt.history, totals: tt.totals, problems: st.problems, tests: st.tests, links: { join: "", owner: "", joinLang: {} }, whatsapp: false, model: SQ_MODEL }; }
+      else if (a === "runAction" || a === "workerAction") {
+        if (!r) return { ok: false, error: "Not found" };
+        var act = b.act;
+        if (act === "start" || act === "notify") { if (r.status !== "planned" && r.status !== "sent") return { ok: false, error: "already" }; if (act === "notify") { r.status = "sent"; r.sent_at = Date.now(); } else { r.status = "running"; r.started_at = Date.now(); r.due_at = Date.now() + r.plan_min * 60000; r.started_by = a === "workerAction" ? "Raju (example)" : "web"; } }
+        else if (act === "stop") { if (r.status !== "running" && r.status !== "closing") return { ok: false, error: "not running" }; finish(r, (Date.now() - r.started_at) / 60000, "timed"); }
+        else if (act === "report") { var m = Number(b.minutes); if (!(m >= 0 && m <= 720)) return { ok: false, error: "Minutes must be between 0 and 720." }; finish(r, m, "reported"); }
+        else if (act === "skip") { r.status = "skipped"; r.note = "cant_" + (b.reason || "owner"); }
+        out = { ok: true, run: r };
+      }
+      else if (a === "worker") { var me = st.contacts.filter(function (c) { return c.token === b.w; })[0] || st.contacts[1]; out = { ok: true, now: Date.now(), farm: { code: "DEMO1", farm_name: st.farm.farm_name }, me: { name: me.name, lang: me.lang, mode: me.mode, role: "worker" }, runs: st.runs, zones: st.zones }; }
+      else if (a === "workerProblem") { st.problems.unshift({ id: "P" + Date.now(), at: Date.now(), zone_id: b.zone || "", kind: b.kind, text: "", media: "", status: "open", by: "Raju (example)" }); out = { ok: true }; }
+      else if (a === "waterTest") { var lph = sqTestLph_(b.litres, b.seconds); st.tests.unshift({ at: Date.now(), zone_id: b.zone, litres: b.litres, seconds: b.seconds, dripper_lph: sqRound_(lph, 2), via: "web" }); var z = st.zones.filter(function (x) { return x.zone_id === b.zone; })[0]; if (z) { z.dripper_lph = sqRound_(lph, 2); z.flow_source = "test"; st.day = ""; } out = { ok: true, lph: sqRound_(lph, 2), lpm: z ? lpm(z) : 0 }; }
+      else if (a === "fixProblem") { st.problems.forEach(function (p) { if (p.id === b.id) p.status = b.reopen ? "open" : "fixed"; }); }
+      else if (a === "saveFarm") { Object.assign(st.farm, b.farm); st.zones = b.zones.map(function (z, i) { return Object.assign({}, z, { zone_id: z.zone_id || "Z" + (i + 1) }); }); st.day = ""; }
+      else if (a === "addWebWorker") { var tok = "demo-web-" + Math.random().toString(36).slice(2, 8); st.contacts.push({ id: "web-" + tok, phone: "", web: true, role: "worker", name: b.name, lang: b.lang, mode: "text", last_in: null, reachable: false, token: tok }); out = { ok: true, token: tok, id: "web-" + tok }; }
+      else if (a === "removeContact") { st.contacts = st.contacts.filter(function (c) { return c.id !== b.id; }); }
+      else if (a === "resetPin") out = { ok: true, pin: "000000", token: "demo", links: {} };
+      else if (a === "pause") { st.farm.paused = !!b.on; st.runs.forEach(function (x) { if (b.on && (x.status === "planned" || x.status === "sent")) { x.status = "skipped"; x.note = "paused"; } else if (!b.on && x.status === "skipped" && x.note === "paused") { x.status = "planned"; x.note = ""; } }); }
+      else out = { ok: false, error: "Unknown action" };
+      save(st);
+      return out;
+    }
+  };
+})();
+
+/* ------------------------------------------------------------------ page shell */
+function nav() {
+  var s = S.session;
+  $("#nav").innerHTML =
+    '<a class="btn small ghost hide-sm" href="#demo">' + esc(t("demo")) + "</a>" +
+    '<a class="btn small ghost" href="' + (s ? "#farm" : "#login") + '">' + esc(t("myFarm")) + "</a>" +
+    '<button class="btn small" data-act="lang" aria-label="Language">' + esc(t("other")) + "</button>";
+  $("#brandSub").textContent = t("brandSub");
+  $("#skip").textContent = t("skip");
+  $("#foot").innerHTML = '<div class="row" style="justify-content:space-between"><span><img class="foot-mark" src="assets/favicon-32.png" alt=""> Saqi ' + esc(SQ_VERSION) + " · " + esc(t("weather")) + '</span><span class="row"><a href="#feedback">' + esc(t("fbLink")) + '</a><a href="' + esc(repoLink("docs/RESEARCH.md")) + '">' + esc(t("sources")) + "</a></span></div>";
+}
+function page(html) { clearTimers(); $("#app").innerHTML = html; window.scrollTo(0, 0); }
+function waPreview(L, sample) {
+  sample = sample || { dot: "🔵", zone: sqZoneLabel_({ colour: "blue", zone_name: "North" }, L), palms: "120", min: 257, lp: "137" };
+  var body = sqT_(L, "plan", sample) + "\n" + sqT_(L, "w_temp", { t: 31 });
+  var b = [sqT_(L, "b_start"), sqT_(L, "b_later"), sqT_(L, "b_cant")];
+  return '<div class="phone" dir="' + (SQ_RTL[L] ? "rtl" : "ltr") + '" lang="' + L + '"><div class="bubble">' + waMd(body) + '</div><div class="wabtns">' + b.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
+}
+
+/* ------------------------------------------------------------------ home */
+function home() {
+  var L = S.lang === "ar" ? "ar" : "ur";
+  page('<section class="hero"><div><span class="pill">💧 Tatweer · Environment</span><h1 style="margin:12px 0 10px">' + esc(t("tagline")) + "</h1><p>" + esc(t("sub")) + "</p>" +
+    '<div class="row" style="margin-top:18px"><a class="btn primary" href="#new">' + esc(t("create")) + '</a><a class="btn" href="#login">' + esc(t("open")) + '</a><a class="btn ghost" href="#demo">' + esc(t("tryDemo")) + "</a></div>" +
+    '<p style="margin-top:12px;font-size:15px"><a href="#feedback">' + esc(t("fbHome")) + "</a></p>" +
+    (API_URL ? "" : '<p class="small muted" style="margin-top:6px">' + esc(t("notConnected")) + "</p>") + '</div><img class="hero-art" src="assets/logo.png" alt="Saqi logo" width="270" height="270"></section>' +
+    "<h2>" + esc(t("how")) + '</h2><div class="steps">' + [["1", "🌴", "h1"], ["2", "🌤️", "h2"], ["3", "📲", "h3"], ["4", "📊", "h4"]].map(function (x) {
+      return '<div class="card step"><span class="n" aria-hidden="true">' + x[1] + "</span><b>" + x[0] + " · " + esc(t(x[2] + "t")) + '</b><span class="muted">' + esc(t(x[2])) + "</span></div>"; }).join("") + "</div>" +
+    '<div class="grid2" style="align-items:start;margin-top:10px"><div class="stack"><h2>' + esc(t("seeTitle")) + '</h2><p class="muted small">' + esc(t("seeNote")) + '</p><div class="seg" role="group" aria-label="Language" id="pvLangs">' +
+      SQ_LANGS.map(function (l) { return '<button type="button" data-act="pv" data-l="' + l + '" aria-pressed="' + (l === L) + '">' + esc(SQ_T[l].name) + "</button>"; }).join("") + '</div><div id="pv">' + waPreview(L) + "</div></div>" +
+    '<div class="card stack"><h2>' + esc(t("whyTitle")) + '</h2><ul class="ex" style="font-size:16px"><li>' + esc(t("why1")) + "</li><li>" + esc(t("why2")) + "</li><li>" + esc(t("why3")) + '</li></ul><p class="small"><a href="' + esc(repoLink("docs/RESEARCH.md")) + '">' + esc(t("sources")) + " →</a></p></div></div>");
+}
+
+/* ------------------------------------------------------------------ setup wizard (also used to edit the farm) */
+function blankZone(i) { return { colour: SQ_COLOUR_ORDER[i % SQ_COLOUR_ORDER.length], zone_name: "", palms: "", shade: 0.3, row_m: 8, palm_m: 8, drippers: 4, dripper_lph: 8, usual_min: "", start_time: i === 0 ? "05:30" : "", worker_phone: "" }; }
+function newSetup() {
+  S.setup = S.setup || { step: 1, farm: { farm_name: "", owner_name: "", owner_phone: "", owner_email: "", owner_lang: S.lang, summary_time: "19:00", lat: LIWA.lat, lon: LIWA.lon, place: PLACES[0].en, water_ec: 5 }, zones: [blankZone(0)] };
+  renderSetup();
+  weather(S.setup.farm.lat, S.setup.farm.lon).then(function (d) { S.wx = wxToday(d); updateEstimates(); });
+}
+function farmFields(f) {
+  var ecv = Number(f.water_ec);
+  return '<div class="grid2"><label class="field"><span>' + esc(t("farmName")) + ' *</span><input name="farm_name" required maxlength="60" autocomplete="organization" value="' + esc(f.farm_name) + '"></label>' +
+    '<label class="field"><span>' + esc(t("ownerName")) + '</span><input name="owner_name" maxlength="60" autocomplete="name" value="' + esc(f.owner_name) + '"></label>' +
+    '<label class="field"><span>' + esc(t("ownerPhone")) + ' *</span><input name="owner_phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="' + esc(f.owner_phone) + '"><span class="hint">' + esc(t("phoneHint")) + "</span></label>" +
+    '<label class="field"><span>' + esc(t("email")) + '</span><input name="owner_email" type="email" autocomplete="email" dir="ltr" value="' + esc(f.owner_email) + '"></label>' +
+    '<label class="field"><span>' + esc(t("ownerLang")) + '</span><select name="owner_lang">' + SQ_LANGS.map(function (l) { return '<option value="' + l + '"' + (f.owner_lang === l ? " selected" : "") + ">" + esc(SQ_T[l].name) + "</option>"; }).join("") + "</select></label>" +
+    '<label class="field"><span>' + esc(t("summaryTime")) + '</span><input name="summary_time" type="time" value="' + esc(f.summary_time || "19:00") + '"></label></div>' +
+    '<fieldset class="card" style="box-shadow:none"><legend class="field"><span>' + esc(t("place")) + '</span></legend><div class="seg" role="group">' + PLACES.map(function (p) {
+      return '<button type="button" data-act="place" data-k="' + p.key + '" aria-pressed="' + (Math.abs(f.lat - p.lat) < 0.001 && Math.abs(f.lon - p.lon) < 0.001) + '">' + esc(p[S.lang] || p.en) + "</button>"; }).join("") +
+    '<button type="button" data-act="gps">' + esc(t("useGps")) + '</button></div><div class="grid2" style="margin-top:10px"><label class="field"><span>' + esc(t("lat")) + '</span><input name="lat" inputmode="decimal" dir="ltr" value="' + esc(f.lat) + '"></label><label class="field"><span>' + esc(t("lon")) + '</span><input name="lon" inputmode="decimal" dir="ltr" value="' + esc(f.lon) + '"></label></div></fieldset>' +
+    '<div class="field"><span>' + esc(t("ec")) + '</span><input name="water_ec" inputmode="decimal" dir="ltr" value="' + esc(f.water_ec) + '"><span class="hint">' + esc(t("ecHelp")) + '</span><div class="seg" role="group">' +
+      [[2, "ecSweet"], [5, "ecSlight"], [12, "ecSalty"], [20, "ecVery"]].map(function (x) { return '<button type="button" data-act="ec" data-v="' + x[0] + '" aria-pressed="' + (ecv === x[0]) + '">' + esc(t(x[1])) + "</button>"; }).join("") +
+      '</div><span class="hint">' + esc(t("tds")) + "</span>" + (ecv > 10 ? '<span class="hint" style="color:var(--amber)">' + esc(t("ecHigh")) + "</span>" : "") + "</div>";
+}
+function zoneCard(z, i) {
+  var col = colourOf(z.colour);
+  return '<div class="card valve stack" data-zone="' + i + '" style="border-inline-start-color:' + esc(cssColour(z.colour)) + '"><div class="row" style="justify-content:space-between"><h3>' + col.dot + " " + esc(t("valve")) + " " + (i + 1) + "</h3>" +
+    (i > 0 ? '<button type="button" class="btn small ghost" data-act="delzone" data-i="' + i + '">' + esc(t("removeValve")) + "</button>" : "") + "</div>" +
+    '<div class="field"><span>' + esc(t("colour")) + '</span><div class="dots" role="group">' + SQ_COLOUR_ORDER.map(function (c) {
+      return '<button type="button" data-act="colour" data-i="' + i + '" data-c="' + c + '" aria-pressed="' + (z.colour === c) + '" aria-label="' + esc(SQ_COLOURS[c][S.lang] || SQ_COLOURS[c].en) + '">' + SQ_COLOURS[c].dot + "</button>"; }).join("") + "</div></div>" +
+    '<div class="grid2"><label class="field"><span>' + esc(t("zoneName")) + '</span><input data-f="zone_name" maxlength="40" value="' + esc(z.zone_name) + '"></label>' +
+    '<label class="field"><span>' + esc(t("palms")) + ' *</span><input data-f="palms" inputmode="numeric" dir="ltr" value="' + esc(z.palms) + '"></label></div>' +
+    '<div class="field"><span>' + esc(t("shade")) + '</span><div class="seg" role="group">' + SQ_SHADE.map(function (s) {
+      return '<button type="button" data-act="shade" data-i="' + i + '" data-v="' + s.li + '" aria-pressed="' + (Number(z.shade) === s.li) + '">' + s.icon + " " + esc(s[S.lang] || s.en) + "</button>"; }).join("") + "</div></div>" +
+    '<div class="grid2"><div class="field"><span>' + esc(t("spacing")) + '</span><div class="row"><input data-f="row_m" inputmode="decimal" dir="ltr" style="max-width:90px" value="' + esc(z.row_m) + '"> × <input data-f="palm_m" inputmode="decimal" dir="ltr" style="max-width:90px" value="' + esc(z.palm_m) + '"></div></div>' +
+    '<label class="field"><span>' + esc(t("drippers")) + ' *</span><input data-f="drippers" inputmode="numeric" dir="ltr" value="' + esc(z.drippers) + '"></label></div>' +
+    '<label class="field"><span>' + esc(t("lph")) + ' *</span><input data-f="dripper_lph" inputmode="decimal" dir="ltr" value="' + esc(z.dripper_lph) + '"><span class="hint">' + esc(t("lphHint")) + "</span></label>" +
+    '<label class="field"><span>' + esc(t("usual")) + '</span><input data-f="usual_min" inputmode="numeric" dir="ltr" value="' + esc(z.usual_min) + '"><span class="hint">' + esc(t("usualHint")) + "</span></label>" +
+    '<div class="grid2"><label class="field"><span>' + esc(t("start")) + '</span><input data-f="start_time" type="time" value="' + esc(z.start_time) + '"' + (i > 0 && !z.start_time ? " disabled" : "") + "></label>" +
+    (i > 0 ? '<label class="row" style="align-self:end;min-height:46px"><input type="checkbox" data-act="after" data-i="' + i + '"' + (!z.start_time ? " checked" : "") + ' style="width:22px;height:22px"> ' + esc(t("after")) + "</label>" : "<span></span>") + "</div>" +
+    '<label class="field"><span>' + esc(t("worker")) + '</span><input data-f="worker_phone" type="tel" dir="ltr" value="' + esc(z.worker_phone) + '"></label>' +
+    '<div class="est" data-est="' + i + '" aria-live="polite"></div></div>';
+}
+function cssColour(c) { return { blue: "#257de0", red: "#e0443e", green: "#1f9d55", yellow: "#e2a400", purple: "#7c5ce0", orange: "#ef7d22", white: "#bdbdbd", black: "#222", brown: "#8a5a2b" }[c] || "#999"; }
+function renderSetup(editing) {
+  var st = S.setup, steps = [t("s1"), t("s2"), t("s3")];
+  var head = editing ? "" : '<ol class="row" style="list-style:none;padding:0;margin:22px 0 12px" aria-label="Steps">' + steps.map(function (s, i) { return '<li class="chip ' + (st.step === i + 1 ? "" : "grey") + '"' + (st.step === i + 1 ? ' aria-current="step"' : "") + ">" + (i + 1) + " · " + esc(s) + "</li>"; }).join("") + "</ol>";
+  var body = "";
+  if (editing || st.step === 1) body += '<form id="farmForm" class="stack" novalidate>' + farmFields(st.farm) + "</form>";
+  if (editing || st.step === 2) body += '<div id="zones" class="stack">' + st.zones.map(zoneCard).join("") + "</div>" + (st.zones.length < 12 ? '<button type="button" class="btn" data-act="addzone">' + esc(t("addValve")) + "</button>" : "");
+  if (!editing && st.step === 3) body += reviewHtml();
+  var nav2 = editing ? '<div class="row"><button class="btn primary" data-act="savefarm">' + esc(t("saveB")) + "</button></div>" :
+    '<div class="row" style="margin-top:6px">' + (st.step > 1 ? '<button class="btn" data-act="back">' + esc(t("back")) + "</button>" : "") +
+    (st.step < 3 ? '<button class="btn primary" data-act="next">' + esc(t("next")) + " →</button>" : '<button class="btn primary" data-act="create">' + esc(t("createBtn")) + "</button>") + "</div>";
+  var html = head + '<div class="stack" id="setupBody">' + body + '<p id="formErr" class="banner bad" role="alert" hidden></p>' + nav2 + "</div>";
+  if (editing) return html;
+  page('<h1 style="margin-top:22px;font-size:30px">' + esc(t("create")) + "</h1>" + html);
+  updateEstimates();
+}
+function reviewHtml() {
+  var st = S.setup, f = st.farm;
+  return '<div class="card stack"><h2>' + esc(f.farm_name) + '</h2><p class="muted">' + esc(sqPhone_(f.owner_phone) ? "+" + sqPhone_(f.owner_phone) : f.owner_phone) + " · EC " + esc(f.water_ec) + " · " + esc(Number(f.lat).toFixed(3)) + ", " + esc(Number(f.lon).toFixed(3)) + '</p><ul class="list">' +
+    st.zones.map(function (z, i) { return "<li>" + colourOf(z.colour).dot + " <b><bdi>" + esc(zoneLabel(z)) + "</bdi></b> · " + esc(z.palms) + " " + esc(t("palmsW")) + ' · <span data-est="' + i + '"></span></li>'; }).join("") + '</ul><p class="small muted">' + esc(t("consent")) + "</p></div>";
+}
+function readSetup(root) {
+  var st = S.setup, form = $("#farmForm", root);
+  if (form) Array.prototype.forEach.call(form.elements, function (el) { if (el.name) st.farm[el.name] = el.value.trim(); });
+  $all("[data-zone]", root).forEach(function (card) {
+    var z = st.zones[Number(card.getAttribute("data-zone"))];
+    $all("[data-f]", card).forEach(function (el) { z[el.getAttribute("data-f")] = el.disabled ? "" : el.value.trim(); });
+  });
+}
+function zoneEstimate(z, ec) {
+  var w = S.wx || { et0: SQ_ET0_MONTH[Number(todayStr().slice(5, 7)) - 1], rain: 0 };
+  var l = Number(z.drippers) * Number(z.dripper_lph) / 60, usualL = Number(z.usual_min) > 0 && l > 0 ? Number(z.usual_min) * l : 0;
+  var p = sqPlan_({ et0: w.et0, rain: w.rain, ec: ec, li: z.shade, area: Number(z.row_m || 8) * Number(z.palm_m || 8), lpm: l });
+  var pr = sqPlan_({ et0: w.et0, rain: w.rain, ec: ec, li: z.shade, area: Number(z.row_m || 8) * Number(z.palm_m || 8), lpm: l, usualL: usualL, rampDay: 0 });
+  if (!(l > 0)) return esc(t("estNoFlow"));
+  var s = esc(t("estimate", { l: n0(p.planL), m: p.skip ? 0 : p.minutes }));
+  if (Number(z.usual_min) > 0) s += " · " + esc(t("estUsual", { u: z.usual_min }));
+  if (pr.notes.indexOf("ramp") >= 0) s += '<br><span class="small">🪜 ' + esc(t("stepdown", { m: pr.minutes })) + "</span>";
+  else if (usualL > 0 && p.planL > usualL * 1.1) s += '<br><span class="small">ℹ️ ' + esc(t("moreThanUsual")) + "</span>";
+  return s;
+}
+function updateEstimates() {
+  if (!S.setup) return;
+  readSetup(document);
+  $all("[data-est]").forEach(function (el) { var z = S.setup.zones[Number(el.getAttribute("data-est"))]; if (z) el.innerHTML = zoneEstimate(z, S.setup.farm.water_ec); });
+}
+function checkStep(step) {
+  var st = S.setup, f = st.farm, err = "";
+  if (step >= 1) {
+    if (String(f.farm_name).trim().length < 2) err = t("farmName") + " *";
+    else if (!sqPhone_(f.owner_phone)) err = t("ownerPhone") + " — " + t("phoneHint");
+    else if (f.owner_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.owner_email)) err = t("email");
+  }
+  if (!err && step >= 2) st.zones.some(function (z, i) {
+    var bad = !(Number(z.palms) >= 1) ? t("palms") : !(Number(z.drippers) >= 1) ? t("drippers") : !(Number(z.dripper_lph) >= 0.5) ? t("lph") : i === 0 && !z.start_time ? t("start") : "";
+    if (bad) err = t("valve") + " " + (i + 1) + ": " + bad;
+    return !!bad;
+  });
+  var box = $("#formErr");
+  if (box) { box.hidden = !err; box.textContent = err; if (err) box.scrollIntoView({ block: "center" }); }
+  return !err;
+}
+function zonesPayload(zs) { return zs.map(function (z) { return { zone_id: z.zone_id || "", colour: z.colour, zone_name: z.zone_name, palms: z.palms, shade: z.shade, row_m: z.row_m, palm_m: z.palm_m, drippers: z.drippers, dripper_lph: z.dripper_lph, usual_min: z.usual_min, start_time: z.start_time, worker_phone: z.worker_phone }; }); }
+function createFarm(btn) {
+  readSetup(document);
+  if (!checkStep(2)) return;
+  btn.disabled = true; btn.textContent = t("creating");
+  var demo = !API_URL;
+  if (demo) S.demo = true;
+  api("createFarm", { farm: S.setup.farm, zones: zonesPayload(S.setup.zones) }).then(function (res) {
+    S.session = { code: res.code, token: res.token, demo: demo };
+    store("saqi_session", S.session);
+    S.setup = null;
+    doneScreen(res, demo);
+  }).catch(function (e) { btn.disabled = false; btn.textContent = t("createBtn"); var box = $("#formErr"); box.hidden = false; box.textContent = e.message; });
+}
+function qrBlock(text, label) { return '<figure style="margin:0;text-align:center"><img class="qr" alt="' + esc(label || text) + '" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(QR.svg(text)) + '"><figcaption class="small muted" dir="ltr" style="max-width:220px;margin:auto">' + esc(label || "") + "</figcaption></figure>"; }
+function doneScreen(res, demo) {
+  var join = res.links && res.links.join, own = res.links && res.links.owner;
+  page('<div class="stack" style="margin-top:22px"><h1 style="font-size:32px">' + esc(t("doneTitle")) + "</h1>" + (demo ? '<p class="banner blue">' + esc(t("demoMade")) + "</p>" : "") +
+    '<div class="grid2"><div class="card stack"><div><span class="muted">' + esc(t("codeL")) + '</span><div class="codebox" dir="ltr">' + esc(res.code) + '</div></div><div><span class="muted">' + esc(t("pinL")) + '</span><div class="codebox" dir="ltr">' + esc(res.pin) + "</div></div><p class=\"banner\">" + esc(t("writeDown")) + "</p>" +
+    (own ? '<a class="btn primary" href="' + esc(own) + '" target="_blank" rel="noopener">' + esc(t("joinOwner")) + '</a><p class="small muted">' + esc(t("joinOwnerHint", { code: res.code, pin: res.pin })) + "</p>" : "") +
+    '<a class="btn" href="#farm">' + esc(t("goDash")) + "</a></div>" +
+    '<div class="card stack"><h2>' + esc(t("inviteTitle")) + "</h2>" + (join ? qrBlock(join, "JOIN " + res.code) + '<p class="small muted">' + esc(t("inviteHint")) + '</p><button class="btn" data-act="printcard" data-code="' + esc(res.code) + '" data-link="' + esc(join) + '">' + esc(t("printCard")) + "</button>" : '<p class="muted">' + esc(t("noWa")) + "</p>") + "</div></div></div>");
+}
+
+/* ------------------------------------------------------------------ login */
+function login(prefill) {
+  page('<div class="card stack" style="max-width:440px;margin:34px auto"><h1 style="font-size:28px">' + esc(t("loginTitle")) + '</h1><form id="loginForm" class="stack"><label class="field"><span>' + esc(t("code")) + '</span><input name="code" autocomplete="username" autocapitalize="characters" dir="ltr" maxlength="8" value="' + esc(prefill || "") + '" required></label>' +
+    '<label class="field"><span>' + esc(t("pin")) + '</span><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" maxlength="6" required></label><p id="loginErr" class="banner bad" role="alert" hidden></p><button class="btn primary">' + esc(t("login")) + "</button></form>" +
+    '<p class="small muted">' + esc(t("noFarm")) + ' <a href="#new">' + esc(t("create")) + '</a> · <a href="#demo">' + esc(t("tryDemo")) + "</a></p></div>");
+  $("#loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, btn = $("button", f);
+    btn.disabled = true;
+    S.demo = !API_URL;
+    api("login", { code: f.code.value.trim().toUpperCase(), pin: f.pin.value.trim() }).then(function (res) {
+      S.session = { code: res.code, token: res.token, demo: S.demo }; store("saqi_session", S.session); location.hash = "#farm";
+    }).catch(function (er) { btn.disabled = false; var b = $("#loginErr"); b.hidden = false; b.textContent = er.message; });
+  });
+}
+
+/* ------------------------------------------------------------------ dashboard */
+function dashboard() {
+  if (!S.session) { login(); return; }
+  S.demo = !!S.session.demo;
+  page('<div id="dash" class="stack" style="margin-top:18px"><p class="muted">…</p></div>');
+  var go = function () { return api("dashboard", { token: S.session.token }).then(function (d) { S.data = d; renderDash(); }).catch(function (e) {
+    if (e.api && /log in/i.test(e.message)) { store("saqi_session", null); S.session = null; login(); toast(t("errSession")); return; }
+    $("#dash").innerHTML = '<p class="banner bad" role="alert">' + esc(e.message) + '</p><button class="btn" data-act="refresh">' + esc(t("refresh")) + "</button>"; }); };
+  (S.demo ? Demo.prepare() : Promise.resolve()).then(go);
+  S.timers.push(setInterval(function () { if (!document.hidden && !$("#dash input:focus")) api("dashboard", { token: S.session.token }).then(function (d) { S.data = d; if (S.tab === "today") renderDash(); }).catch(function () {}); }, 60000));
+  S.timers.push(setInterval(function () { $all("[data-count]").forEach(function (el) { var due = Number(el.getAttribute("data-count")), left = Math.max(0, due - (Date.now() + (S.skew || 0))); el.textContent = fmtLeft(left); }); }, 1000));
+}
+function fmtLeft(ms) { var s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+function renderDash() {
+  var d = S.data, f = d.farm, tabs = [["today", "tToday"], ["savings", "tSavings"], ["team", "tTeam"], ["problems", "tProblems"], ["farm", "tFarm"]];
+  S.skew = d.now - Date.now();
+  var open = d.problems.filter(function (p) { return p.status === "open"; }).length;
+  $("#dash").innerHTML = (d.demo ? '<p class="banner blue row" style="justify-content:space-between"><span>' + esc(t("demoBanner")) + " · " + esc(t(d.demoLive ? "demoLive" : "demoNoLive")) + '</span><span class="row"><a class="btn small" href="#w-demo-worker-1">' + esc(t("workerDemo")) + '</a><button class="btn small" data-act="demoreset">' + esc(t("demoReset")) + "</button></span></p>" : "") +
+    '<div class="row" style="justify-content:space-between"><div><h1 style="font-size:28px">' + esc(f.farm_name) + '</h1><span class="muted small" dir="ltr">' + esc(f.code) + "</span> " + (f.paused ? '<span class="chip warn">' + esc(t("paused")) + "</span>" : "") + '</div><div class="row"><button class="btn small" data-act="pause" data-on="' + (f.paused ? 0 : 1) + '">' + esc(t(f.paused ? "resume" : "pause")) + '</button><button class="btn small ghost" data-act="refresh">' + esc(t("refresh")) + '</button><button class="btn small ghost" data-act="logout">' + esc(t("logout")) + "</button></div></div>" +
+    '<div class="tabs" role="tablist">' + tabs.map(function (x) { return '<button class="tab" role="tab" data-act="tab" data-tab="' + x[0] + '" aria-selected="' + (S.tab === x[0]) + '">' + esc(t(x[1])) + (x[0] === "problems" && open ? " · " + open : "") + "</button>"; }).join("") + "</div>" +
+    '<div id="tabBody" role="tabpanel"></div>';
+  ({ today: tabToday, savings: tabSavings, team: tabTeam, problems: tabProblems, farm: tabFarm })[S.tab]();
+}
+function statusInfo(r) {
+  var flags = String(r.flags || ""), L = S.lang;
+  switch (r.status) {
+    case "planned": return flags.indexOf("manual") >= 0 ? ["grey", t("st_manual")] : r.notify_at ? ["grey", t("st_planned", { t: clock(r.notify_at) })] : ["grey", t("st_wait")];
+    case "sent": return ["", t("st_sent", { t: clock(r.sent_at) })];
+    case "running": return ["", t("st_running", { t: clock(r.due_at) })];
+    case "closing": return ["bad", t("st_closing", { t: clock(r.due_at) })];
+    case "done": return ["ok", t("st_done", { m: r.actual_min, l: n0(r.actual_l) })];
+    case "reported": return ["ok", t("st_reported", { m: r.actual_min, l: n0(r.actual_l) })];
+    case "rain": return ["ok", t("st_rain")];
+    case "missed": return ["bad", t("st_missed")];
+    case "unconfirmed": return ["warn", t("st_unconfirmed")];
+    default: var why = String(r.note || "").match(/cant_(\w+)/); return ["warn", t("st_skipped") + (why ? " · " + sqT_(L, "c_" + why[1]) : String(r.note).indexOf("paused") >= 0 ? " · ⏸️" : "")];
+  }
+}
+function explain(r, z) {
+  var d = S.data, m = d.model || SQ_MODEL, li = Number(z.shade), area = Number(z.row_m || 8) * Number(z.palm_m || 8), et0 = Number(r.et0);
+  var etc = sqEtcL_(et0, li, area, m), leach = sqLeach_(d.farm.water_ec, m), factor = 1 + Number(m.safety) + leach, lines = [];
+  lines.push(t("ex_et0", { e: sqDec_(et0, 1), s: t("src_" + (r.weather_src || "live")) }));
+  lines.push(t("ex_etc", { li: li, e: sqDec_(et0, 1), a: area, c: sqDec_(etc, 1) }));
+  lines.push(t("ex_fac", { k: Math.round(leach * 100), f: sqDec_(factor, 2), n: sqDec_(r.need_l_palm, 1) }));
+  var notes = String(r.note || "");
+  if (notes.indexOf("rain") >= 0) lines.push(t("ex_rain", { r: sqDec_(Number(r.need_l_palm) - Number(r.plan_l_palm) + Number(r.carry_l_palm || 0), 1) }));
+  if (Number(r.carry_l_palm)) lines.push(t("ex_carry", { c: (Number(r.carry_l_palm) > 0 ? "+" : "") + sqDec_(r.carry_l_palm, 1) }));
+  if (notes.indexOf("ramp") >= 0) { var created = d.farm.created || d.today, days = Math.round((Date.parse(d.today) - Date.parse(created)) / 86400000), wk = Math.floor(days / 7); lines.push(t("ex_ramp", { r: Math.round(100 * ((m.ramp || [])[wk] || 0)) })); }
+  lines.push(t("ex_min", { p: sqDec_(r.plan_l_palm, 1), q: sqDec_(r.lpm, 2), m: r.plan_min }));
+  return '<details><summary>' + esc(t("whyB")) + '</summary><ul class="ex">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>";
+}
+function tabToday() {
+  var d = S.data, el = $("#tabBody"), zones = {};
+  d.zones.forEach(function (z) { zones[z.zone_id] = z; });
+  var r0 = d.runs[0], src = r0 ? r0.weather_src : "";
+  var wxHtml = '<div class="card"><div class="row" style="justify-content:space-between"><h3>🌤️ ' + esc(t("wxToday")) + '</h3><span class="chip ' + (src === "climate" ? "warn" : "grey") + ' small">' + esc(src ? t("src_" + src) : "…") + '</span></div><div class="grid4" style="margin-top:10px">' +
+    '<div><span class="muted small">' + esc(t("et0")) + '</span><div class="num" style="font-size:24px;font-weight:800">' + (r0 ? "<bdi dir=ltr>" + sqDec_(r0.et0, 1) + " mm</bdi>" : "—") + "</div></div>" +
+    '<div><span class="muted small">' + esc(t("tmax")) + '</span><div class="num" style="font-size:24px;font-weight:800">' + (r0 && r0.tmax !== "" && r0.tmax != null ? "<bdi dir=ltr>" + Math.round(r0.tmax) + "°C</bdi>" : "—") + "</div></div>" +
+    '<div><span class="muted small">' + esc(t("wind")) + '</span><div class="num" style="font-size:24px;font-weight:800">' + (r0 && r0.wind !== "" && r0.wind != null ? "<bdi dir=ltr>" + Math.round(r0.wind) + " km/h</bdi>" : "—") + "</div></div>" +
+    '<div><span class="muted small">' + esc(t("wxNow")) + '</span><div class="num" id="wxNow" style="font-size:24px;font-weight:800">…</div></div></div><p class="small muted" style="margin:8px 0 0">' + esc(t("weather")) + "</p></div>";
+  var runsHtml = d.runs.length ? d.runs.map(function (r) {
+    var z = zones[r.zone_id] || { colour: r.zone && r.zone.colour, zone_name: r.zone && r.zone.name, shade: 0.3, row_m: 8, palm_m: 8 }, si = statusInfo(r), col = colourOf(z.colour), acts = [];
+    if (r.status === "planned") { acts.push(["notify", t("sendNow")]); acts.push(["start", t("startB")]); acts.push(["skip", t("skipB")]); }
+    if (r.status === "sent") { acts.push(["start", t("startB")]); acts.push(["report", t("reportB")]); acts.push(["skip", t("skipB")]); }
+    if (r.status === "running" || r.status === "closing") acts.push(["stop", t("stopB")]);
+    if (r.status === "missed" || r.status === "skipped" || r.status === "unconfirmed") acts.push(["report", t("reportB")]);
+    if (String(r.flags).indexOf("skipday") >= 0) acts = acts.filter(function (a) { return a[0] === "skip"; });
+    return '<li class="run"><span class="big" aria-hidden="true">' + col.dot + '</span><div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b><bdi>' + esc(zoneLabel(z)) + '</bdi> <span class="muted small">· <bdi>' + n0(r.palms) + " " + esc(t("palmsW")) + '</bdi></span></b><span class="chip ' + si[0] + '">' + esc(si[1]) + "</span></div>" +
+      '<div class="num">' + (String(r.flags).indexOf("skipday") >= 0 ? "🌧️ 0 " + esc(t("minutesW")) : "⏱️ " + esc(t("planLine", { m: r.plan_min, l: n0(r.plan_l_palm) }))) + (Number(r.usual_min) ? ' <span class="muted small">(' + esc(t("usualLine", { m: r.usual_min })) + ")</span>" : "") + "</div>" +
+      (r.status === "running" || r.status === "closing" ? '<div class="num" style="font-size:22px;font-weight:800" data-count="' + r.due_at + '">' + fmtLeft(r.due_at - Date.now()) + "</div>" : "") +
+      (r.started_by ? '<span class="small muted">' + esc(t("by", { n: r.started_by })) + "</span>" : "") +
+      (acts.length ? '<div class="row">' + acts.map(function (a) { return '<button class="btn small' + (a[0] === "stop" ? " danger" : a[0] === "start" ? " primary" : "") + '" data-act="run" data-run="' + esc(r.run_id) + '" data-do="' + a[0] + '">' + esc(a[1]) + "</button>"; }).join("") + "</div>" : "") +
+      explain(r, z) + "</div></li>";
+  }).join("") : "";
+  el.innerHTML = '<div class="stack">' + (d.farm.paused ? '<p class="banner">' + esc(t("paused")) + "</p>" : "") + wxHtml + '<div class="card">' + (runsHtml ? '<ul class="list">' + runsHtml + "</ul>" : '<p class="muted">' + esc(t("noRuns")) + "</p>") + '</div><p class="small muted">' + esc(t("updated", { t: clock(d.now) })) + "</p></div>";
+  weather(d.farm.lat || LIWA.lat, d.farm.lon || LIWA.lon).then(function (w) { var x = $("#wxNow"); if (x) x.innerHTML = w && w.current ? "<bdi dir=ltr>" + Math.round(w.current.temperature_2m) + "°C · " + Math.round(w.current.wind_speed_10m) + " km/h</bdi>" : "—"; });
+}
+function tabSavings() {
+  var d = S.data, el = $("#tabBody"), tot = d.totals, h = d.history.filter(function (x) { return x.usual > 0; }).slice(-30);
+  var kpis = '<div class="grid4"><div class="kpi"><span>' + esc(t("kSaved")) + "</span><b>" + n0(Math.max(0, tot.saved)) + " L</b><span>" + sqDec_(Math.max(0, tot.saved) / 1000, 1) + " m³</span></div>" +
+    '<div class="kpi"><span>' + esc(t("kPct")) + "</span><b>" + Math.max(0, tot.pct) + '%</b></div><div class="kpi"><span>' + esc(t("kUsed")) + "</span><b>" + n0(tot.used) + ' L</b></div><div class="kpi"><span>' + esc(t("kDays")) + "</span><b>" + tot.days + "</b></div></div>";
+  el.innerHTML = '<div class="stack">' + (d.demo ? '<p class="banner blue">' + esc(t("exampleData")) + "</p>" : "") + kpis + '<div class="card stack"><h3>' + esc(t("chartTitle")) + "</h3>" +
+    (h.length ? '<div class="legend"><span><i style="background:var(--series-1)"></i>' + esc(t("legUsed")) + '</span><span><i class="line" style="background:var(--ref)"></i>' + esc(t("legUsual")) + '</span></div><div id="chartArea"></div><div class="row"><button class="btn small" data-act="charttoggle">' + esc(t(S.chartTable ? "asChart" : "asTable")) + '</button><button class="btn small" data-act="csv">' + esc(t("csv")) + "</button></div>" : '<p class="muted">' + esc(t("noHistory")) + "</p>") +
+    '<p class="small muted">' + esc(t("savingsNote")) + "</p></div></div>";
+  if (h.length) drawSavings(h);
+}
+function drawSavings(h) {
+  var box = $("#chartArea");
+  if (S.chartTable) {
+    box.innerHTML = '<div style="overflow-x:auto"><table><thead><tr><th>' + esc(t("date")) + '</th><th class="n">' + esc(t("used")) + '</th><th class="n">' + esc(t("usualT")) + '</th><th class="n">' + esc(t("savedT")) + "</th></tr></thead><tbody>" +
+      h.slice().reverse().map(function (x) { return "<tr><td dir=\"ltr\">" + esc(x.date) + '</td><td class="n">' + n0(x.used) + '</td><td class="n">' + n0(x.usual) + '</td><td class="n">' + n0(x.saved) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    return;
+  }
+  var W = Math.max(300, Math.min(980, box.clientWidth || 600)), H = 240, padL = 54, padR = 10, padT = 12, padB = 28, iw = W - padL - padR, ih = H - padT - padB;
+  var max = Math.max.apply(null, h.map(function (x) { return Math.max(x.used, x.usual); })) || 1, step = niceStep(max / 4), top = Math.ceil(max / step) * step;
+  var band = iw / h.length, bw = Math.min(24, Math.max(4, band - 2)), y = function (v) { return padT + ih - (v / top) * ih; }, rtl = S.lang === "ar";
+  var xOf = function (i) { var k = rtl ? h.length - 1 - i : i; return padL + k * band + band / 2; };
+  var svg = ['<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(t("chartTitle")) + '">'];
+  for (var g = 0; g <= top + 1e-9; g += step) svg.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--grid)" stroke-width="1"/><text x="' + (padL - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="11" fill="var(--ink2)">' + n0(g) + "</text>");
+  h.forEach(function (x, i) {
+    var cx = xOf(i), x0 = cx - bw / 2, yt = y(x.used), hh = Math.max(0, padT + ih - yt), r = Math.min(4, hh / 2, bw / 2);
+    if (hh > 0) svg.push('<path d="M' + x0 + "," + (padT + ih) + "V" + (yt + r) + "Q" + x0 + "," + yt + " " + (x0 + r) + "," + yt + "H" + (x0 + bw - r) + "Q" + (x0 + bw) + "," + yt + " " + (x0 + bw) + "," + (yt + r) + "V" + (padT + ih) + 'Z" fill="var(--series-1)"/>');
+    svg.push('<rect x="' + (cx - band / 2) + '" y="' + padT + '" width="' + band + '" height="' + ih + '" fill="transparent" data-i="' + i + '" tabindex="0" style="outline:none"/>');
+  });
+  var order = h.map(function (x, i) { return i; }).sort(function (a, b) { return xOf(a) - xOf(b); }), step2 = [];
+  order.forEach(function (i, k) { var xl = xOf(i) - band / 2, xr = xOf(i) + band / 2, yy = y(h[i].usual); step2.push((k ? "L" : "M") + xl + "," + yy + "L" + xr + "," + yy); });
+  svg.push('<path d="' + step2.join("") + '" fill="none" stroke="var(--ref)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+  var first = h[0].date.slice(5).split("-").reverse().join("/"), last = h[h.length - 1].date.slice(5).split("-").reverse().join("/");
+  svg.push('<text x="' + (rtl ? W - padR : padL) + '" y="' + (H - 8) + '" font-size="11" fill="var(--ink2)" text-anchor="' + (rtl ? "end" : "start") + '">' + first + '</text><text x="' + (rtl ? padL : W - padR) + '" y="' + (H - 8) + '" font-size="11" fill="var(--ink2)" text-anchor="' + (rtl ? "start" : "end") + '">' + last + "</text></svg>");
+  box.innerHTML = '<div class="chartbox">' + svg.join("") + '<div class="tip" hidden></div></div>';
+  var tip = $(".tip", box), chart = $(".chartbox", box);
+  var show = function (e) {
+    var i = Number(e.target.getAttribute("data-i")); if (isNaN(i)) return;
+    var x = h[i], rect = chart.getBoundingClientRect(), sx = rect.width / W;
+    tip.innerHTML = "<b>" + esc(x.date) + "</b><br>" + esc(t("legUsed")) + ": " + n0(x.used) + " L<br>" + esc(t("legUsual")) + ": " + n0(x.usual) + " L<br>" + esc(t("kSaved")) + ": " + n0(x.saved) + " L";
+    tip.hidden = false;
+    var half = tip.offsetWidth / 2 + 4;
+    tip.style.left = Math.min(rect.width - half, Math.max(half, xOf(i) * sx)) + "px";
+    tip.style.top = Math.max(tip.offsetHeight + 4, y(Math.max(x.used, x.usual)) * sx - 8) + "px";
+  };
+  $all("rect[data-i]", box).forEach(function (r) { r.addEventListener("mouseenter", show); r.addEventListener("focus", show); r.addEventListener("click", show); r.addEventListener("mouseleave", function () { tip.hidden = true; }); r.addEventListener("blur", function () { tip.hidden = true; }); });
+}
+function niceStep(x) { var p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1)))), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+function tabTeam() {
+  var d = S.data, el = $("#tabBody"), L = S.lang, links = d.links || {}, base = location.href.split("#")[0].split("?")[0];
+  var people = d.contacts.map(function (c) {
+    var reach = c.web ? t("webOnly") : c.reachable ? t("reach") : t("noReach");
+    var wlink = c.token && c.role === "worker" ? S.demo ? "#w-" + c.token : base + "?farm=" + encodeURIComponent(d.farm.code) + "&w=" + encodeURIComponent(c.token) : "";
+    return '<li class="row" style="justify-content:space-between;align-items:flex-start"><div><b>' + esc(c.name) + '</b> <span class="chip grey small">' + esc(t(c.role === "owner" ? "owner" : "workerR")) + "</span> " + esc(SQ_T[c.lang] ? SQ_T[c.lang].name : "") + " · " + (c.mode === "voice" ? "🔊" : c.mode === "both" ? "📝🔊" : "📝") +
+      '<div class="small muted">' + (c.phone ? '<span dir="ltr">+' + esc(c.phone) + "</span> · " : "") + esc(c.last_in ? t("last", { t: new Date(c.last_in).toLocaleString(L === "ar" ? "ar-AE" : "en-GB", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }) }) : t("never")) + '</div><div class="small">' + esc(reach) + "</div>" +
+      (wlink ? '<div class="row small" style="margin-top:4px"><a href="' + esc(wlink) + '"' + (S.demo ? "" : ' target="_blank" rel="noopener"') + ">" + esc(t("workerPage")) + '</a><button class="btn small ghost" data-act="copy" data-text="' + esc(wlink) + '">' + esc(t("copy")) + "</button></div>" : "") +
+      '</div><button class="btn small ghost" data-act="rmcontact" data-id="' + esc(c.id) + '" data-name="' + esc(c.name) + '">' + esc(t("remove")) + "</button></li>";
+  }).join("");
+  var inv = links.join ? '<div class="field"><span>' + esc(t("inviteLang")) + '</span><div class="seg" role="group">' + SQ_LANGS.map(function (l) { return '<button type="button" data-act="invlang" data-l="' + l + '" aria-pressed="' + (l === (S.invLang || "ur")) + '">' + esc(SQ_T[l].name) + "</button>"; }).join("") + "</div></div>" +
+    '<div class="row" style="align-items:flex-start;gap:18px"><div id="invQR">' + qrBlock(links.joinLang[S.invLang || "ur"] || links.join, "JOIN " + d.farm.code + " " + (S.invLang || "ur")) + '</div><div class="stack" style="flex:1;min-width:220px"><p class="small muted">' + esc(t("inviteHint")) + '</p><button class="btn small" data-act="copy" data-text="' + esc(links.joinLang[S.invLang || "ur"] || links.join) + '">' + esc(t("copy")) + '</button><button class="btn small" data-act="printcard" data-code="' + esc(d.farm.code) + '" data-link="' + esc(links.join) + '">' + esc(t("printCard")) + '</button><p class="small muted">' + esc(t("ownerHow", { code: d.farm.code })) + "</p></div></div>" :
+    '<p class="muted">' + esc(t("noWa")) + "</p>";
+  el.innerHTML = '<div class="grid2" style="align-items:start"><div class="card"><h3>' + esc(t("people")) + "</h3>" + (people ? '<ul class="list">' + people + "</ul>" : '<p class="muted">' + esc(t("noPeople")) + "</p>") + '</div><div class="stack"><div class="card stack"><h3>' + esc(t("invite")) + "</h3>" + inv + "</div>" +
+    '<div class="card stack"><h3>' + esc(t("webWorker")) + '</h3><p class="small muted">' + esc(t("webWorkerHint")) + '</p><form id="webW" class="row"><input name="name" required maxlength="40" placeholder="' + esc(t("workerNameL")) + '" aria-label="' + esc(t("workerNameL")) + '" style="flex:1;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)"><select name="lang" aria-label="' + esc(t("inviteLang")) + '" style="min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 8px">' + SQ_LANGS.map(function (l) { return '<option value="' + l + '"' + (l === "ur" ? " selected" : "") + ">" + esc(SQ_T[l].name) + "</option>"; }).join("") + '</select><button class="btn small primary">' + esc(t("add")) + "</button></form></div></div></div>";
+  $("#webW").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target; api("addWebWorker", { token: S.session.token, name: f.name.value.trim(), lang: f.lang.value }).then(reload).catch(function (er) { toast(er.message); }); });
+}
+function tabProblems() {
+  var d = S.data, el = $("#tabBody"), zones = {}, L = S.lang;
+  d.zones.forEach(function (z) { zones[z.zone_id] = z; });
+  el.innerHTML = '<div class="card">' + (d.problems.length ? '<ul class="list">' + d.problems.map(function (p) {
+    var z = zones[p.zone_id];
+    return '<li class="row" style="justify-content:space-between"><div><b>' + esc(sqT_(L, "p_" + p.kind)) + "</b>" + (z ? " · " + colourOf(z.colour).dot + " <bdi>" + esc(zoneLabel(z)) + "</bdi>" : "") + '<div class="small muted">' + esc(new Date(p.at).toLocaleString(L === "ar" ? "ar-AE" : "en-GB", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" })) + (p.by ? " · " + esc(t("by", { n: p.by })) : "") + "</div>" + (p.text ? "<div>“" + esc(p.text) + "”</div>" : "") + (p.media ? '<div class="small">' + esc(t("mediaL", { m: p.media })) + "</div>" : "") +
+      "</div>" + (p.status === "open" ? '<button class="btn small primary" data-act="fix" data-id="' + esc(p.id) + '">' + esc(t("markFixed")) + "</button>" : '<span class="chip ok">' + esc(t("fixedL")) + '</span> <button class="btn small ghost" data-act="reopen" data-id="' + esc(p.id) + '">' + esc(t("reopen")) + "</button>") + "</li>";
+  }).join("") + "</ul>" : '<p class="muted">' + esc(t("noProblems")) + "</p>") + "</div>";
+}
+function tabFarm() {
+  var d = S.data, el = $("#tabBody");
+  S.setup = { step: 0, farm: Object.assign({}, d.farm), zones: d.zones.map(function (z) { return Object.assign({}, z, { start_time: z.start_time || "" }); }) };
+  var tests = d.tests.length ? '<ul class="list">' + d.tests.map(function (x) { var z = d.zones.filter(function (q) { return q.zone_id === x.zone_id; })[0]; return "<li>" + (z ? colourOf(z.colour).dot + " " + esc(zoneLabel(z)) + " · " : "") + '<span class="num">' + esc(x.litres) + " L / " + esc(x.seconds) + " s → <b>" + esc(sqDec_(x.dripper_lph, 1)) + " L/h</b></span> · " + esc(x.via) + "</li>"; }).join("") + "</ul>" : '<p class="muted">' + esc(t("noTests")) + "</p>";
+  el.innerHTML = '<div class="stack"><h2>' + esc(t("editFarm")) + "</h2>" + renderSetup(true) + '<div class="grid2" style="align-items:start"><div class="card stack"><h3>' + esc(t("tests")) + "</h3>" + tests + "</div>" +
+    '<div class="card stack"><h3>' + esc(t("preview")) + '</h3><div class="seg" role="group">' + SQ_LANGS.map(function (l) { return '<button type="button" data-act="pv" data-l="' + l + '" aria-pressed="' + (l === "ur") + '">' + esc(SQ_T[l].name) + "</button>"; }).join("") + '</div><div id="pv">' + waPreview("ur") + "</div></div></div>" +
+    '<div class="card row" style="justify-content:space-between"><span class="muted small">PIN</span><button class="btn small" data-act="resetpin">' + esc(t("newPin")) + "</button></div></div>";
+  weather(d.farm.lat || LIWA.lat, d.farm.lon || LIWA.lon).then(function (w) { S.wx = wxToday(w); updateEstimates(); });
+}
+function reload() { return api("dashboard", { token: S.session.token }).then(function (d) { S.data = d; renderDash(); }); }
+
+/* ------------------------------------------------------------------ printable worker card (5 languages + QR) */
+function printCard(code, link) {
+  var lines = SQ_LANGS.map(function (l) { return '<p dir="' + (SQ_RTL[l] ? "rtl" : "ltr") + '" lang="' + l + '" style="margin:4px 0">' + esc(plain(sqT_(l, "help").split("\n")[0])) + " — " + esc(plain(sqT_(l, "m_lang"))) + "</p>"; }).join("");
+  var card = '<div class="printcard card stack" style="box-shadow:none"><div class="row" style="justify-content:center;gap:10px;margin-bottom:6px"><img src="assets/icon-192.png" alt="" width="46" height="46" style="border-radius:11px"><h2 style="margin:0">Saqi · ساقي</h2></div>' + qrBlock(link, "JOIN " + code) + '<p style="font-size:20px;font-weight:800;text-align:center" dir="ltr">📲 → JOIN ' + esc(code) + " → ✅</p>" + lines + "</div>";
+  dialog(card, (FRAMED ? [] : [{ label: t("printB"), keep: true, run: function () { try { window.print(); } catch (e) { /* printing blocked here: a screenshot works too */ } } }]).concat([{ label: t("close"), value: 0, cls: "primary" }]));
+}
+
+/* ------------------------------------------------------------------ worker page (5 languages, big buttons, timer, alarm, read-aloud) */
+var Sound = { ctx: null, on: false };
+function unlockSound() { try { if (!Sound.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (C) Sound.ctx = new C(); } if (Sound.ctx && Sound.ctx.state === "suspended") Sound.ctx.resume(); } catch (e) { /* no sound */ } }
+function beep() {
+  try {
+    if (!Sound.ctx) return;
+    [0, 0.35, 0.7].forEach(function (d) { var o = Sound.ctx.createOscillator(), g = Sound.ctx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, Sound.ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(0.4, Sound.ctx.currentTime + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, Sound.ctx.currentTime + d + 0.25); o.connect(g); g.connect(Sound.ctx.destination); o.start(Sound.ctx.currentTime + d); o.stop(Sound.ctx.currentTime + d + 0.3); });
+    if (navigator.vibrate) navigator.vibrate([400, 150, 400]);
+  } catch (e) { /* ignore */ }
+}
+var SPEECH = { en: "en-US", ar: "ar-AE", ur: "ur-PK", hi: "hi-IN", bn: "bn-BD" };
+function canSpeak() { return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined"; }
+function speak(text, L) {
+  if (!canSpeak()) return;
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(plain(text)), voices = speechSynthesis.getVoices() || [];
+    u.lang = SPEECH[L] || "en-US"; u.rate = 0.9;
+    var v = voices.filter(function (x) { return String(x.lang).toLowerCase().indexOf(L) === 0; })[0]; if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { /* ignore */ }
+}
+var W = { code: "", w: "", data: null, view: "main", alarmed: {}, test: null };
+function workerPage(code, w, demo) {
+  S.demo = !!demo; W.code = code; W.w = w; W.view = "main";
+  $("#nav").innerHTML = ""; $("#foot").innerHTML = "";
+  var saved = store("saqi_w_" + code);
+  S.wlang = (store("saqi_wlang") || (saved && saved.me && saved.me.lang) || "ur");
+  page('<div class="wk stack" id="wk" style="margin-top:14px;max-width:560px;margin-inline:auto"><p class="muted">…</p></div>');
+  var load = function () {
+    return api("worker", { code: code, w: w }).then(function (d) { W.data = d; W.offline = false; S.skew = d.now - Date.now(); store("saqi_w_" + code, d); if (!store("saqi_wlang")) S.wlang = d.me.lang; renderWorker(); })
+      .catch(function (e) { if (e.api) { $("#wk").innerHTML = '<p class="banner bad">' + esc(wt("bad")) + "</p>"; return; } if (saved) { W.data = saved; W.offline = true; renderWorker(); } else $("#wk").innerHTML = '<p class="banner bad">' + esc(e.message) + "</p>"; });
+  };
+  (demo ? Demo.prepare() : Promise.resolve()).then(load);
+  S.timers.push(setInterval(function () { if (!document.hidden && W.view === "main") load(); }, 60000));
+  S.timers.push(setInterval(workerTick, 1000));
+}
+function workerTick() {
+  var now = Date.now() + (S.skew || 0);
+  $all("[data-wcount]").forEach(function (el) {
+    var due = Number(el.getAttribute("data-wcount")), start = Number(el.getAttribute("data-start")), left = due - now, bar = el.parentNode.querySelector(".bar>i");
+    el.textContent = fmtLeft(Math.max(0, left));
+    if (bar) bar.style.width = Math.min(100, Math.max(0, 100 * (now - start) / (due - start))) + "%";
+    var card = el.closest(".runcard"), id = card && card.getAttribute("data-run");
+    if (left <= 0 && card) {
+      card.classList.add("alarm");
+      var msg = $(".closenow", card); if (msg) msg.hidden = false;
+      if (!W.alarmed[id] || now - W.alarmed[id] > 4000) { W.alarmed[id] = now; if ((now - due) < 3 * 60000) { beep(); if (!W.spoke || W.spoke !== id) { W.spoke = id; speak(wt("closeNow"), S.wlang); } } }
+    }
+  });
+  if (W.test && W.test.t0) { var tEl = $("#testTimer"); if (tEl) tEl.textContent = Math.floor((Date.now() - W.test.t0) / 1000) + " " + wt("sec"); }
+}
+function wHeader() {
+  var d = W.data, L = S.wlang;
+  return '<div class="row" style="justify-content:space-between"><div><h1 style="font-size:28px">' + esc(wt("title")) + '</h1><span class="muted">' + esc(d.farm.farm_name) + " · " + esc(d.me.name) + "</span></div>" +
+    '<select aria-label="Language" data-act="wlang" style="min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 8px">' + SQ_LANGS.map(function (l) { return '<option value="' + l + '"' + (l === L ? " selected" : "") + ">" + esc(SQ_T[l].name) + "</option>"; }).join("") + "</select></div>" +
+    (W.offline ? '<p class="banner">' + esc(wt("offline")) + "</p>" : "") + (S.demo ? '<p class="banner blue row" style="justify-content:space-between"><span>' + esc(t("demoBanner")) + '</span><a class="btn small" href="#farm">' + esc(wt("back")) + "</a></p>" : "");
+}
+function wRunCard(r) {
+  var L = S.wlang, z = (W.data.zones || []).filter(function (q) { return q.zone_id === r.zone_id; })[0] || { colour: r.zone && r.zone.colour, zone_name: r.zone && r.zone.name }, col = colourOf(z.colour), label = zoneLabel(z, L), body = "", btns = "";
+  var u = sqT_(L, "u_min"), id = esc(r.run_id), skipday = String(r.flags || "").indexOf("skipday") >= 0;
+  if (skipday || r.status === "rain") body = '<p style="font-size:22px;font-weight:800">🌧️ ' + esc(wt("noWater")) + "</p>";
+  else if (r.status === "planned" || r.status === "sent") {
+    body = '<div class="mins num">⏱️ ' + r.plan_min + " " + esc(u) + '</div><p class="muted">' + esc(sqT_(L, "plan", { dot: "", zone: "", palms: n0(r.palms), min: r.plan_min, lp: n0(r.plan_l_palm) }).split("\n").pop()) + "</p>" +
+      (r.status === "planned" && r.notify_at ? '<p>' + esc(wt("starts", { t: clock(r.notify_at, L) })) + "</p>" : '<p class="chip">' + esc(wt("waiting")) + "</p>");
+    btns = '<button class="btn primary" data-act="wdo" data-do="start" data-run="' + id + '">' + esc(sqT_(L, "b_start")) + '</button><div class="row" style="flex-wrap:nowrap"><button class="btn" style="font-size:17px;min-height:52px" data-act="wcant" data-run="' + id + '">' + esc(sqT_(L, "b_cant")) + "</button></div>";
+  } else if (r.status === "running" || r.status === "closing") {
+    body = '<p>' + esc(wt("closes", { t: clock(r.due_at, L) })) + '</p><div class="muted small">' + esc(wt("left")) + '</div><div class="timer" data-wcount="' + r.due_at + '" data-start="' + r.started_at + '">' + fmtLeft(r.due_at - Date.now()) + '</div><div class="bar" aria-hidden="true"><i></i></div><p class="closenow banner bad" style="font-size:20px;text-align:center"' + (r.status === "closing" ? "" : " hidden") + ">" + esc(wt("closeNow")) + "</p>";
+    btns = '<button class="btn danger" data-act="wdo" data-do="stop" data-run="' + id + '">' + esc(sqT_(L, "b_stop")) + "</button>";
+  } else if (r.status === "done" || r.status === "reported") body = '<p style="font-size:20px">' + waMd(sqT_(L, "done", { dot: "", zone: "", min: r.actual_min, litres: n0(r.actual_l) }).split("\n").slice(1).join("\n")) + "</p>";
+  else body = '<p class="chip warn">' + esc(r.status === "missed" ? wt("missed") : wt("notWatered")) + "</p>";
+  return '<div class="card runcard stack" data-run="' + id + '" style="border-color:' + cssColour(z.colour) + '"><div class="row"><span class="dotbig" aria-hidden="true">' + col.dot + '</span><h2 style="font-size:24px"><bdi>' + esc(label) + "</bdi></h2></div>" + body + btns + "</div>";
+}
+function renderWorker() {
+  var d = W.data, L = S.wlang, el = $("#wk");
+  document.documentElement.lang = L; document.documentElement.dir = SQ_RTL[L] ? "rtl" : "ltr";
+  if (W.view === "problem") {
+    el.innerHTML = wHeader() + '<div class="card stack"><h2>' + esc(sqT_(L, "problem_q")) + "</h2>" + ["leak", "block", "pump", "power", "salt", "palm", "other"].map(function (k) { return '<button class="btn" style="justify-content:flex-start" data-act="wprob" data-k="' + k + '">' + esc(sqT_(L, "p_" + k)) + "</button>"; }).join("") + '<button class="btn ghost" data-act="wback">' + esc(wt("back")) + "</button></div>";
+    return;
+  }
+  if (W.view === "cant") {
+    el.innerHTML = wHeader() + '<div class="card stack"><h2>' + esc(sqT_(L, "cant_q")) + "</h2>" + ["power", "pump", "leak", "rain", "busy", "other"].map(function (k) { return '<button class="btn" style="justify-content:flex-start" data-act="wcantr" data-k="' + k + '">' + esc(sqT_(L, "c_" + k)) + "</button>"; }).join("") + '<button class="btn ghost" data-act="wback">' + esc(wt("back")) + "</button></div>";
+    return;
+  }
+  if (W.view === "test") { renderTest(); return; }
+  var cards = d.runs.length ? d.runs.map(wRunCard).join("") : '<div class="card"><p style="font-size:20px">' + esc(sqT_(L, "nothing")) + "</p></div>";
+  el.innerHTML = wHeader() + cards +
+    '<div class="grid2">' + (canSpeak() ? '<button class="btn" data-act="wread">' + esc(wt("read")) + "</button>" : "") + '<button class="btn" data-act="wproblem">' + esc(sqT_(L, "b_problem")) + '</button><button class="btn" data-act="wtest">' + esc(sqT_(L, "m_test")) + "</button></div>" +
+    '<p class="small muted">' + esc(wt("keep")) + '</p><p class="small" style="text-align:center"><a href="#feedback" data-act="fbworker">' + esc(wt("fb")) + "</a></p>";
+}
+function renderTest() {
+  var L = S.wlang, el = $("#wk"), T = W.test, zones = W.data.zones || [];
+  var html = wHeader() + '<div class="card stack"><h2>' + esc(sqT_(L, "m_test")) + "</h2>";
+  if (!T.zone) html += '<p>' + esc(sqT_(L, "which")) + "</p>" + zones.map(function (z) { return '<button class="btn" data-act="tzone" data-z="' + esc(z.zone_id) + '">' + colourOf(z.colour).dot + " " + esc(zoneLabel(z, L)) + "</button>"; }).join("");
+  else if (!T.litres) { var z0 = zones.filter(function (q) { return q.zone_id === T.zone; })[0]; html += "<p>" + waMd(sqT_(L, "test_q", { dot: colourOf(z0.colour).dot, zone: zoneLabel(z0, L) })) + "</p>" + [["k05", 0.5], ["k15", 1.5], ["k10", 10]].map(function (k) { return '<button class="btn" data-act="tcont" data-l="' + k[1] + '" data-k="' + k[0] + '">' + esc(sqT_(L, k[0])) + "</button>"; }).join(""); }
+  else if (!T.t0) html += "<p>" + waMd(sqT_(L, "test_go", { cont: sqT_(L, T.k), dot: "", zone: "" })) + '</p><button class="btn primary" data-act="tgo">' + esc(sqT_(L, "b_tstart")) + "</button>";
+  else if (!T.result) html += "<p>" + esc(sqT_(L, "test_wait")) + '</p><div class="timer" id="testTimer">0 ' + esc(wt("sec")) + '</div><button class="btn primary" data-act="tfull">' + esc(sqT_(L, "b_full")) + "</button>";
+  else html += "<p style=\"font-size:20px\">" + waMd(T.result) + "</p>";
+  html += '<button class="btn ghost" data-act="tcancel">' + esc(T.result ? wt("back") : sqT_(L, "b_cancel")) + "</button></div>";
+  el.innerHTML = html;
+}
+function wAction(fn) { return fn().then(function () { return api("worker", { code: W.code, w: W.w }); }).then(function (d) { W.data = d; store("saqi_w_" + W.code, d); W.view = "main"; renderWorker(); }).catch(function (e) { toast(e.message); }); }
+
+/* ------------------------------------------------------------------ one click handler for everything */
+var ACT = {
+  fblang: function (b) { S.fbDraft = fbRead(); S.fbLang = b.getAttribute("data-l"); feedbackPage(); },
+  fbease: function (b) { S.fbDraft = fbRead(); S.fbDraft.ease = Number(b.getAttribute("data-v")); $all("[data-act=fbease]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); },
+  fbuse: function (b) { S.fbDraft = fbRead(); S.fbDraft.use = b.getAttribute("data-v"); $all("[data-act=fbuse]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); },
+  fbcopy: function () { var ta = $(".fbtext"); copyText(ta.value, ta); },
+  fbedit: function () { feedbackPage(); },
+  fbworker: function () { S.fbLang = S.wlang; S.fbDraft = fbBlank(); S.fbDraft.role = "worker"; if (location.hash === "#feedback") feedbackPage(); else location.hash = "#feedback"; },
+  lang: function () { var onFb = !!$("#fbForm"); if (onFb) S.fbDraft = fbRead(); setLang(S.lang === "en" ? "ar" : "en"); if (onFb) S.fbLang = S.lang; route(); },
+  pv: function (b) { $all("[data-act=pv]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); $("#pv").innerHTML = waPreview(b.getAttribute("data-l")); },
+  next: function () { readSetup(document); if (checkStep(S.setup.step)) { S.setup.step++; renderSetup(); } },
+  back: function () { readSetup(document); S.setup.step--; renderSetup(); },
+  create: function (b) { createFarm(b); },
+  place: function (b) { readSetup(document); var p = PLACES.filter(function (x) { return x.key === b.getAttribute("data-k"); })[0]; S.setup.farm.lat = p.lat; S.setup.farm.lon = p.lon; S.setup.farm.place = p.en; rerenderSetup(); weather(p.lat, p.lon).then(function (d) { S.wx = wxToday(d); updateEstimates(); }); },
+  gps: function () {
+    if (!navigator.geolocation) { toast(t("gpsFail")); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) { readSetup(document); S.setup.farm.lat = sqRound_(pos.coords.latitude, 5); S.setup.farm.lon = sqRound_(pos.coords.longitude, 5); S.setup.farm.place = ""; rerenderSetup(); weather(S.setup.farm.lat, S.setup.farm.lon).then(function (d) { S.wx = wxToday(d); updateEstimates(); }); }, function () { toast(t("gpsFail")); }, { timeout: 10000 });
+  },
+  ec: function (b) { readSetup(document); S.setup.farm.water_ec = Number(b.getAttribute("data-v")); rerenderSetup(); },
+  colour: function (b) { readSetup(document); S.setup.zones[Number(b.getAttribute("data-i"))].colour = b.getAttribute("data-c"); rerenderSetup(); },
+  shade: function (b) { readSetup(document); S.setup.zones[Number(b.getAttribute("data-i"))].shade = Number(b.getAttribute("data-v")); rerenderSetup(); },
+  after: function (b) { readSetup(document); var z = S.setup.zones[Number(b.getAttribute("data-i"))]; z.start_time = b.checked ? "" : "06:30"; rerenderSetup(); },
+  addzone: function () { readSetup(document); var used = S.setup.zones.map(function (z) { return z.colour; }), z = blankZone(S.setup.zones.length); z.colour = SQ_COLOUR_ORDER.filter(function (c) { return used.indexOf(c) < 0; })[0] || z.colour; S.setup.zones.push(z); rerenderSetup(); },
+  delzone: function (b) { readSetup(document); S.setup.zones.splice(Number(b.getAttribute("data-i")), 1); rerenderSetup(); },
+  savefarm: function (b) {
+    readSetup(document); if (!checkStep(2)) return; b.disabled = true;
+    api("saveFarm", { token: S.session.token, farm: S.setup.farm, zones: zonesPayload(S.setup.zones) }).then(function () { toast(t("savedOk")); return reload(); }).catch(function (e) { b.disabled = false; var box = $("#formErr"); box.hidden = false; box.textContent = e.message; });
+  },
+  tab: function (b) { S.tab = b.getAttribute("data-tab"); renderDash(); },
+  refresh: function () { reload().catch(function (e) { toast(e.message); }); },
+  logout: function () { store("saqi_session", null); S.session = null; S.data = null; S.tab = "today"; location.hash = "#home"; },
+  demoreset: function () { Demo.reset(); Demo.prepare().then(reload); },
+  pause: function (b) { api("pause", { token: S.session.token, on: b.getAttribute("data-on") === "1" }).then(reload).catch(function (e) { toast(e.message); }); },
+  run: function (b) {
+    var act = b.getAttribute("data-do"), body = { token: S.session.token, run: b.getAttribute("data-run"), act: act };
+    var go = function () { b.disabled = true; api("runAction", body).then(reload).catch(function (e) { b.disabled = false; toast(e.message); }); };
+    if (act !== "report") { go(); return; }
+    dialog('<label class="field"><span>' + esc(t("reportQ")) + '</span><input type="text" inputmode="numeric" maxlength="4" dir="ltr" data-report></label>', [{ label: t("cancel"), value: 0, cls: "ghost" }, { label: t("ok"), value: 1, cls: "primary" }]).then(function (r) {
+      var raw = String(r.input || "").trim(), m = Number(sqDigits_(raw));
+      if (r.value !== 1) return;
+      if (!raw || !(m >= 0 && m <= 720)) { toast(t("reportQ")); return; }
+      body.minutes = m; go();
+    });
+  },
+
+  charttoggle: function () { S.chartTable = !S.chartTable; tabSavings(); },
+  csv: function () {
+    var text = [["date", "used_litres", "usual_litres", "saved_litres"]].concat(S.data.history.map(function (x) { return [x.date, x.used, x.usual, x.saved]; })).map(function (r) { return r.join(","); }).join("\n");
+    dialog("<h3>" + esc(t("csvTitle")) + '</h3><textarea readonly dir="ltr">' + esc(text) + "</textarea>", (FRAMED ? [] : [
+      { label: t("downloadB"), keep: true, run: function () { try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = "saqi-" + S.data.farm.code + "-water.csv"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* downloads blocked: use Copy */ } } }
+    ]).concat([
+      { label: t("copy"), keep: true, run: function (w) { copyText(text, $("textarea", w)); } },
+      { label: t("close"), value: 0, cls: "primary" }
+    ]));
+  },
+
+  copy: function (b) { copyText(b.getAttribute("data-text")); },
+  invlang: function (b) { S.invLang = b.getAttribute("data-l"); tabTeam(); },
+  rmcontact: function (b) {
+    dialog("<p>" + esc(t("confirmRemove", { n: b.getAttribute("data-name") })) + "</p>", [{ label: t("cancel"), value: 0, cls: "ghost" }, { label: t("remove"), value: 1, cls: "danger" }]).then(function (r) {
+      if (r.value !== 1) return;
+      api("removeContact", { token: S.session.token, id: b.getAttribute("data-id") }).then(reload).catch(function (e) { toast(e.message); });
+    });
+  },
+  fix: function (b) { api("fixProblem", { token: S.session.token, id: b.getAttribute("data-id") }).then(reload).catch(function (e) { toast(e.message); }); },
+  reopen: function (b) { api("fixProblem", { token: S.session.token, id: b.getAttribute("data-id"), reopen: true }).then(reload).catch(function (e) { toast(e.message); }); },
+  resetpin: function () {
+    dialog("<p>" + esc(t("confirmPin")) + "</p>", [{ label: t("cancel"), value: 0, cls: "ghost" }, { label: t("newPin"), value: 1, cls: "primary" }]).then(function (r) {
+      if (r.value !== 1) return;
+      api("resetPin", { token: S.session.token }).then(function (x) {
+        S.session.token = x.token; store("saqi_session", S.session);
+        dialog('<p class="codebox" dir="ltr">' + esc(x.pin) + "</p><p>" + esc(t("newPinIs", { p: x.pin })) + "</p>", [{ label: t("ok"), value: 1, cls: "primary" }]);
+      }).catch(function (e) { toast(e.message); });
+    });
+  },
+  printcard: function (b) { printCard(b.getAttribute("data-code"), b.getAttribute("data-link")); },
+  /* worker page */
+  wdo: function (b) { unlockSound(); var act = b.getAttribute("data-do"); b.disabled = true; wAction(function () { return api("workerAction", { code: W.code, w: W.w, run: b.getAttribute("data-run"), act: act }); }); },
+  wcant: function (b) { W.cantRun = b.getAttribute("data-run"); W.view = "cant"; renderWorker(); },
+  wcantr: function (b) { wAction(function () { return api("workerAction", { code: W.code, w: W.w, run: W.cantRun, act: "skip", reason: b.getAttribute("data-k") }); }).then(function () { toast(sqT_(S.wlang, "not_watered", { dot: "", zone: "" })); }); },
+  wproblem: function () { W.view = "problem"; renderWorker(); },
+  wprob: function (b) { api("workerProblem", { code: W.code, w: W.w, kind: b.getAttribute("data-k") }).then(function () { W.view = "main"; renderWorker(); toast(plain(sqT_(S.wlang, "problem_ok").split("\n")[0])); }).catch(function (e) { toast(e.message); }); },
+  wback: function () { W.view = "main"; renderWorker(); },
+  wread: function () {
+    unlockSound();
+    var L = S.wlang, parts = W.data.runs.map(function (r) { var z = (W.data.zones || []).filter(function (q) { return q.zone_id === r.zone_id; })[0] || {}; var lab = zoneLabel(z, L); return r.status === "running" || r.status === "closing" ? lab + ". " + wt("closes", { t: clock(r.due_at, L) }) : r.status === "planned" || r.status === "sent" ? sqT_(L, "plan", { dot: "", zone: lab, palms: n0(r.palms), min: r.plan_min, lp: n0(r.plan_l_palm) }) : lab; });
+    speak(parts.join(". ") || sqT_(L, "nothing"), L);
+  },
+  wtest: function () { W.test = {}; W.view = "test"; renderWorker(); },
+  tzone: function (b) { W.test.zone = b.getAttribute("data-z"); renderTest(); },
+  tcont: function (b) { W.test.litres = Number(b.getAttribute("data-l")); W.test.k = b.getAttribute("data-k"); renderTest(); },
+  tgo: function () { unlockSound(); W.test.t0 = Date.now(); renderTest(); },
+  tfull: function () {
+    var secs = Math.round((Date.now() - W.test.t0) / 1000), L = S.wlang;
+    if (secs < SQ_TEST.minSec) { toast(plain(sqT_(L, "test_fast", { s: secs }))); W.test.t0 = 0; renderTest(); return; }
+    api("waterTest", { code: W.code, w: W.w, zone: W.test.zone, litres: W.test.litres, seconds: secs }).then(function (r) {
+      var z = (W.data.zones || []).filter(function (q) { return q.zone_id === W.test.zone; })[0];
+      W.test.result = sqT_(L, "test_done", { lph: sqDec_(r.lph, 1), dot: colourOf(z.colour).dot, zone: zoneLabel(z, L), lpm: sqDec_(r.lpm, 2) }); renderTest();
+    }).catch(function (e) { toast(e.message); });
+  },
+  tcancel: function () { W.test = null; W.view = "main"; renderWorker(); }
+};
+function rerenderSetup() {
+  var y = window.scrollY;
+  if (S.setup && S.setup.step === 0) {
+    var old = $("#setupBody");
+    if (old) { var tmp = document.createElement("div"); tmp.innerHTML = renderSetup(true); old.replaceWith(tmp.firstElementChild); updateEstimates(); }
+  } else renderSetup();
+  window.scrollTo(0, y);
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-act]");
+  if (!b || b.tagName === "SELECT") return;
+  var fn = ACT[b.getAttribute("data-act")];
+  if (fn) { if (b.tagName === "BUTTON" || b.tagName === "A") e.preventDefault(); fn(b, e); }
+});
+document.addEventListener("change", function (e) {
+  if (e.target.matches("[data-act=wlang]")) { S.wlang = e.target.value; store("saqi_wlang", S.wlang); renderWorker(); return; }
+  if (e.target.matches("[data-act=after]")) return;
+  if (S.setup && e.target.closest("#farmForm,#zones")) updateEstimates();
+});
+document.addEventListener("input", function (e) { if (S.setup && e.target.closest("#zones") || (S.setup && e.target.name === "water_ec")) updateEstimates(); });
+
+/* ------------------------------------------------------------------ tester feedback (#feedback) */
+var FB = {
+  en: { title: "Tester feedback", intro: "Thank you for trying Saqi. Please tell us honestly what you think. It takes about 2 minutes and helps us make Saqi better for real farms.", name: "Your name (first name is enough)", role: "Who are you?", r_owner: "Farm owner or manager", r_worker: "Farm worker", r_home: "I water palms at home or on a small farm", r_expert: "Agriculture student or expert", r_other: "Other", rel: "How are you connected to watering date palms?", relPh: "e.g. I manage 300 palms in Liwa · I open the valves every morning", tried: "What did you try?", t_setup: "Setting up a farm", t_worker: "The worker page (START and STOP)", t_whatsapp: "WhatsApp messages", t_voice: "Voice notes", t_test: "The bottle test", t_dash: "Dashboard and water saved", ease: "How easy was it?", easeHint: "1 = very hard · 5 = very easy", use: "Would you use Saqi on a real farm?", yes: "Yes", maybe: "Maybe", no: "No", good: "What worked well?", change: "What was confusing, or what should we change?", publish: "You may share this feedback, with my first name, in the Saqi project and with the hackathon judges.", send: "Send feedback", sending: "Sending…", need: "Please write your name and how you are connected to watering palms.", thanks: "Thank you! Your feedback is saved.", ref: "Reference: {id}", offline: "Saqi isn't connected to its online sheet here, so nothing was saved yet. Please send this to the Saqi team on WhatsApp, or copy it:", failed: "It couldn't be saved right now. Please send it on WhatsApp, or copy it:", wa: "Send on WhatsApp", copy: "Copy", edit: "Edit", back: "Back to Saqi" },
+  ar: { title: "رأي المختبِر", intro: "شكراً لتجربتك ساقي. أخبرنا برأيك بصراحة. يستغرق ذلك دقيقتين تقريباً، ويساعدنا على تحسين ساقي للمزارع الحقيقية.", name: "اسمك (الاسم الأول يكفي)", role: "من أنت؟", r_owner: "مالك مزرعة أو مديرها", r_worker: "عامل مزرعة", r_home: "أسقي نخيلاً في البيت أو في مزرعة صغيرة", r_expert: "طالب أو خبير في الزراعة", r_other: "غير ذلك", rel: "ما علاقتك بري النخيل؟", relPh: "مثال: أدير ٣٠٠ نخلة في ليوا · أفتح المحابس كل صباح", tried: "ماذا جرّبت؟", t_setup: "إعداد مزرعة", t_worker: "صفحة العامل (ابدأ وأوقف)", t_whatsapp: "رسائل واتساب", t_voice: "الرسائل الصوتية", t_test: "اختبار القارورة", t_dash: "لوحة المزرعة والماء الموفَّر", ease: "ما مدى سهولة الاستخدام؟", easeHint: "١ = صعب جداً · ٥ = سهل جداً", use: "هل ستستخدم ساقي في مزرعة حقيقية؟", yes: "نعم", maybe: "ربما", no: "لا", good: "ما الذي نجح جيداً؟", change: "ما الذي كان مربكاً، أو ما الذي يجب أن نغيّره؟", publish: "أوافق على مشاركة هذا الرأي مع اسمي الأول في مشروع ساقي ومع لجنة التحكيم.", send: "أرسل رأيك", sending: "جارٍ الإرسال…", need: "اكتب اسمك وعلاقتك بري النخيل من فضلك.", thanks: "شكراً لك! تم حفظ رأيك.", ref: "رقم المرجع: {id}", offline: "ساقي غير متصل بجدوله على الإنترنت هنا، لذلك لم يُحفظ شيء بعد. أرسل هذا لفريق ساقي على واتساب، أو انسخه:", failed: "تعذّر الحفظ الآن. أرسله على واتساب، أو انسخه:", wa: "أرسل على واتساب", copy: "انسخ", edit: "تعديل", back: "العودة إلى ساقي" },
+  ur: { title: "ٹیسٹر کی رائے", intro: "ساقی آزمانے کا شکریہ۔ براہ کرم ہمیں ایمانداری سے بتائیں کہ آپ کیا سوچتے ہیں۔ اس میں تقریباً 2 منٹ لگتے ہیں اور اس سے ہم ساقی کو اصل فارموں کے لیے بہتر بنا سکتے ہیں۔", name: "آپ کا نام (پہلا نام کافی ہے)", role: "آپ کون ہیں؟", r_owner: "فارم کے مالک یا منیجر", r_worker: "فارم ورکر", r_home: "میں گھر پر یا چھوٹے فارم پر کھجور کو پانی دیتا ہوں", r_expert: "زراعت کا طالب علم یا ماہر", r_other: "کوئی اور", rel: "کھجور کے درختوں کو پانی دینے سے آپ کا کیا تعلق ہے؟", relPh: "مثلاً: میں لیوا میں 300 درخت سنبھالتا ہوں · میں ہر صبح والو کھولتا ہوں", tried: "آپ نے کیا آزمایا؟", t_setup: "فارم سیٹ اپ کرنا", t_worker: "ورکر کا صفحہ (START اور STOP)", t_whatsapp: "واٹس ایپ پیغامات", t_voice: "وائس نوٹس", t_test: "بوتل ٹیسٹ", t_dash: "ڈیش بورڈ اور بچایا گیا پانی", ease: "استعمال کرنا کتنا آسان تھا؟", easeHint: "1 = بہت مشکل · 5 = بہت آسان", use: "کیا آپ اصل فارم پر ساقی استعمال کریں گے؟", yes: "ہاں", maybe: "شاید", no: "نہیں", good: "کیا اچھا لگا؟", change: "کیا مشکل لگا، یا ہمیں کیا بدلنا چاہیے؟", publish: "آپ یہ رائے میرے پہلے نام کے ساتھ ساقی پروجیکٹ میں اور ہیکاتھون ججوں کے ساتھ شیئر کر سکتے ہیں۔", send: "رائے بھیجیں", sending: "بھیجا جا رہا ہے…", need: "براہ کرم اپنا نام اور کھجور کو پانی دینے سے اپنا تعلق لکھیں۔", thanks: "شکریہ! آپ کی رائے محفوظ ہو گئی۔", ref: "حوالہ: {id}", offline: "یہاں ساقی اپنی آن لائن شیٹ سے جڑا ہوا نہیں ہے، اس لیے ابھی کچھ محفوظ نہیں ہوا۔ براہ کرم یہ واٹس ایپ پر ساقی ٹیم کو بھیجیں، یا کاپی کریں:", failed: "ابھی محفوظ نہیں ہو سکا۔ براہ کرم واٹس ایپ پر بھیجیں، یا کاپی کریں:", wa: "واٹس ایپ پر بھیجیں", copy: "کاپی کریں", edit: "ترمیم کریں", back: "ساقی پر واپس" },
+  hi: { title: "टेस्टर की राय", intro: "साक़ी आज़माने के लिए धन्यवाद। कृपया हमें ईमानदारी से बताएं कि आप क्या सोचते हैं। इसमें लगभग 2 मिनट लगते हैं और इससे हम साक़ी को असली खेतों के लिए बेहतर बना सकते हैं।", name: "आपका नाम (पहला नाम काफ़ी है)", role: "आप कौन हैं?", r_owner: "खेत के मालिक या मैनेजर", r_worker: "खेत मज़दूर", r_home: "मैं घर पर या छोटे खेत में खजूर को पानी देता हूँ", r_expert: "कृषि के छात्र या विशेषज्ञ", r_other: "अन्य", rel: "खजूर के पेड़ों को पानी देने से आपका क्या संबंध है?", relPh: "जैसे: मैं लिवा में 300 पेड़ संभालता हूँ · मैं हर सुबह वाल्व खोलता हूँ", tried: "आपने क्या आज़माया?", t_setup: "खेत सेट करना", t_worker: "मज़दूर का पेज (START और STOP)", t_whatsapp: "व्हाट्सऐप संदेश", t_voice: "वॉइस नोट", t_test: "बोतल टेस्ट", t_dash: "डैशबोर्ड और बचाया गया पानी", ease: "इस्तेमाल करना कितना आसान था?", easeHint: "1 = बहुत मुश्किल · 5 = बहुत आसान", use: "क्या आप असली खेत पर साक़ी इस्तेमाल करेंगे?", yes: "हाँ", maybe: "शायद", no: "नहीं", good: "क्या अच्छा लगा?", change: "क्या समझ में नहीं आया, या हमें क्या बदलना चाहिए?", publish: "आप यह राय मेरे पहले नाम के साथ साक़ी प्रोजेक्ट में और हैकाथॉन जजों के साथ शेयर कर सकते हैं।", send: "राय भेजें", sending: "भेजा जा रहा है…", need: "कृपया अपना नाम और खजूर को पानी देने से अपना संबंध लिखें।", thanks: "धन्यवाद! आपकी राय सेव हो गई।", ref: "संदर्भ: {id}", offline: "यहाँ साक़ी अपनी ऑनलाइन शीट से जुड़ा नहीं है, इसलिए अभी कुछ सेव नहीं हुआ। कृपया इसे व्हाट्सऐप पर साक़ी टीम को भेजें, या कॉपी करें:", failed: "अभी सेव नहीं हो सका। कृपया व्हाट्सऐप पर भेजें, या कॉपी करें:", wa: "व्हाट्सऐप पर भेजें", copy: "कॉपी करें", edit: "बदलें", back: "साक़ी पर वापस" },
+  bn: { title: "টেস্টারের মতামত", intro: "সাকি ব্যবহার করে দেখার জন্য ধন্যবাদ। আপনি কী ভাবছেন তা আমাদের সৎভাবে বলুন। এতে প্রায় ২ মিনিট লাগে, আর এতে আমরা আসল খামারের জন্য সাকিকে আরও ভালো করতে পারি।", name: "আপনার নাম (প্রথম নামই যথেষ্ট)", role: "আপনি কে?", r_owner: "খামারের মালিক বা ম্যানেজার", r_worker: "খামারের শ্রমিক", r_home: "আমি বাড়িতে বা ছোট খামারে খেজুর গাছে পানি দিই", r_expert: "কৃষির ছাত্র বা বিশেষজ্ঞ", r_other: "অন্য", rel: "খেজুর গাছে পানি দেওয়ার সাথে আপনার সম্পর্ক কী?", relPh: "যেমন: আমি লিওয়ায় ৩০০টি গাছ দেখাশোনা করি · আমি প্রতিদিন সকালে ভালভ খুলি", tried: "আপনি কী কী চেষ্টা করেছেন?", t_setup: "খামার সেট আপ করা", t_worker: "শ্রমিকের পেজ (START এবং STOP)", t_whatsapp: "হোয়াটসঅ্যাপ মেসেজ", t_voice: "ভয়েস নোট", t_test: "বোতল পরীক্ষা", t_dash: "ড্যাশবোর্ড আর বাঁচানো পানি", ease: "ব্যবহার করা কতটা সহজ ছিল?", easeHint: "১ = খুব কঠিন · ৫ = খুব সহজ", use: "আপনি কি আসল খামারে সাকি ব্যবহার করবেন?", yes: "হ্যাঁ", maybe: "হয়তো", no: "না", good: "কী ভালো কাজ করেছে?", change: "কী বুঝতে কষ্ট হয়েছে, বা আমাদের কী বদলানো উচিত?", publish: "আপনারা এই মতামত আমার প্রথম নামসহ সাকি প্রকল্পে ও হ্যাকাথনের বিচারকদের সাথে শেয়ার করতে পারেন।", send: "মতামত পাঠান", sending: "পাঠানো হচ্ছে…", need: "দয়া করে আপনার নাম এবং খেজুর গাছে পানি দেওয়ার সাথে আপনার সম্পর্ক লিখুন।", thanks: "ধন্যবাদ! আপনার মতামত সংরক্ষিত হয়েছে।", ref: "রেফারেন্স: {id}", offline: "এখানে সাকি তার অনলাইন শিটের সাথে যুক্ত নয়, তাই এখনো কিছু সংরক্ষিত হয়নি। দয়া করে এটি হোয়াটসঅ্যাপে সাকি টিমকে পাঠান, অথবা কপি করুন:", failed: "এখন সংরক্ষণ করা গেল না। দয়া করে হোয়াটসঅ্যাপে পাঠান, অথবা কপি করুন:", wa: "হোয়াটসঅ্যাপে পাঠান", copy: "কপি করুন", edit: "সম্পাদনা", back: "সাকিতে ফিরে যান" }
+};
+var FB_ROLES = ["owner", "worker", "home", "expert", "other"], FB_TRIED = ["setup", "worker", "whatsapp", "voice", "test", "dash"];
+function ft(k, v) { var d = FB[S.fbLang] || FB.en, s = d[k]; if (s == null) s = FB.en[k]; return fill(s, v); }
+function fbBlank() { return { name: "", role: new URLSearchParams(location.search).get("w") ? "worker" : "", relation: "", tried: [], ease: 0, use: "", good: "", change: "", publish: false }; }
+function fbRead() {
+  var f = $("#fbForm"), d = S.fbDraft || fbBlank();
+  if (!f) return d;
+  return { name: f.name.value, role: f.role.value, relation: f.relation.value, tried: $all("input[name=tried]:checked", f).map(function (x) { return x.value; }), ease: d.ease, use: d.use, good: f.good.value, change: f.change.value, publish: f.publish.checked };
+}
+function fbWrap(html) { var L = S.fbLang; return '<section class="fb stack" dir="' + (SQ_RTL[L] ? "rtl" : "ltr") + '" lang="' + L + '">' + html + "</section>"; }
+function feedbackPage() {
+  if (!S.fbLang) S.fbLang = new URLSearchParams(location.search).get("w") && S.wlang ? S.wlang : S.lang;
+  var d = S.fbDraft || (S.fbDraft = fbBlank());
+  var opt = function (v, label) { return '<option value="' + v + '"' + (v === d.role ? " selected" : "") + ">" + esc(label) + "</option>"; };
+  var seg = function (act, vals, cur, label) { return '<div class="seg" role="group" aria-label="' + esc(label) + '">' + vals.map(function (v) { return '<button type="button" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + esc(act === "fbuse" ? ft(v) : v) + "</button>"; }).join("") + "</div>"; };
+  page(fbWrap(
+    '<div class="seg" role="group" aria-label="Language">' + SQ_LANGS.map(function (l) { return '<button type="button" data-act="fblang" data-l="' + l + '" aria-pressed="' + (l === S.fbLang) + '">' + esc(SQ_T[l].name) + "</button>"; }).join("") + "</div>" +
+    "<h1>" + esc(ft("title")) + '</h1><p class="muted">' + esc(ft("intro")) + "</p>" +
+    '<form id="fbForm" class="card stack" novalidate><input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<label class="field"><span>' + esc(ft("name")) + ' *</span><input name="name" maxlength="60" autocomplete="given-name" value="' + esc(d.name) + '"></label>' +
+    '<label class="field"><span>' + esc(ft("role")) + '</span><select name="role">' + opt("", "—") + FB_ROLES.map(function (r) { return opt(r, ft("r_" + r)); }).join("") + "</select></label>" +
+    '<label class="field"><span>' + esc(ft("rel")) + ' *</span><textarea name="relation" maxlength="300" rows="2" placeholder="' + esc(ft("relPh")) + '">' + esc(d.relation) + "</textarea></label>" +
+    '<fieldset class="field"><legend>' + esc(ft("tried")) + '</legend><div class="checks">' + FB_TRIED.map(function (k) { return '<label><input type="checkbox" name="tried" value="' + k + '"' + (d.tried.indexOf(k) >= 0 ? " checked" : "") + "> <span>" + esc(ft("t_" + k)) + "</span></label>"; }).join("") + "</div></fieldset>" +
+    '<div class="field"><span>' + esc(ft("ease")) + "</span>" + seg("fbease", [1, 2, 3, 4, 5], d.ease, ft("ease")) + '<small class="muted">' + esc(ft("easeHint")) + "</small></div>" +
+    '<div class="field"><span>' + esc(ft("use")) + "</span>" + seg("fbuse", ["yes", "maybe", "no"], d.use, ft("use")) + "</div>" +
+    '<label class="field"><span>' + esc(ft("good")) + '</span><textarea name="good" maxlength="1000" rows="3">' + esc(d.good) + "</textarea></label>" +
+    '<label class="field"><span>' + esc(ft("change")) + '</span><textarea name="change" maxlength="1000" rows="3">' + esc(d.change) + "</textarea></label>" +
+    '<label class="check"><input type="checkbox" name="publish"' + (d.publish ? " checked" : "") + "> <span>" + esc(ft("publish")) + "</span></label>" +
+    '<p class="banner bad" id="fbMsg" role="alert" hidden></p>' +
+    '<div class="row"><button class="btn primary" type="submit">' + esc(ft("send")) + '</button><a class="btn ghost" href="#home">' + esc(ft("back")) + "</a></div></form>"));
+  $("#fbForm").addEventListener("submit", fbSubmit);
+}
+function fbText(b) {
+  var when = new Date().toLocaleString("en-GB", { timeZone: TZ, day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return ["Saqi tester feedback", "Name: " + b.name, "Who: " + (b.role ? ft("r_" + b.role) : "-"), "Connection to the problem: " + b.relation,
+    "Tried: " + ((b.tried || []).map(function (k) { return ft("t_" + k); }).join(", ") || "-"), "Ease: " + (b.ease ? b.ease + "/5" : "-"),
+    "Would use it: " + (b.would_use ? ft(b.would_use) : "-"), "Worked well: " + (b.good || "-"), "Change: " + (b.change || "-"),
+    "OK to share with first name: " + (b.publish_ok ? "yes" : "no"), "Date: " + when + " (UAE)"].join("\n");
+}
+function fbSubmit(e) {
+  e.preventDefault();
+  var f = e.target, d = S.fbDraft = fbRead(), msg = $("#fbMsg");
+  if (f.hp.value) return;
+  if (sqClean_(d.name, 60).length < 2 || sqClean_(d.relation, 300).length < 3) { msg.textContent = ft("need"); msg.hidden = false; (sqClean_(d.name, 60).length < 2 ? f.name : f.relation).focus(); return; }
+  var body = { name: d.name, role: d.role, relation: d.relation, tried: d.tried, ease: d.ease || "", would_use: d.use, good: d.good, change: d.change, publish_ok: d.publish, lang: S.fbLang, farm: S.session && S.session.demo === false ? S.session.code : "" };
+  if (!API_URL) { fbShare("offline", body); return; }
+  var btn = $("button[type=submit]", f); btn.disabled = true; btn.textContent = ft("sending");
+  apiLive("feedback", body).then(function (r) { S.fbDraft = null; fbDone(r.id); }, function () { fbShare("failed", body); });
+}
+function fbShare(kind, b) {
+  var txt = fbText(b), num = String(TEAM_WHATSAPP || "").replace(/\D/g, "");
+  page(fbWrap("<h1>" + esc(ft("title")) + '</h1><p class="banner">' + esc(ft(kind)) + '</p><textarea readonly class="fbtext" dir="auto" rows="12">' + esc(txt) + "</textarea>" +
+    '<div class="row"><a class="btn primary" href="https://wa.me/' + num + "?text=" + encodeURIComponent(txt) + '" target="_blank" rel="noopener">' + esc(ft("wa")) + '</a><button class="btn" type="button" data-act="fbcopy">' + esc(ft("copy")) + '</button><button class="btn ghost" type="button" data-act="fbedit">' + esc(ft("edit")) + "</button></div>"));
+}
+function fbDone(id) {
+  page(fbWrap('<div class="card stack" style="text-align:center"><div style="font-size:46px" aria-hidden="true">✅</div><h1>' + esc(ft("thanks")) + "</h1>" + (id ? '<p class="muted">' + esc(ft("ref", { id: id })) + "</p>" : "") + '<p><a class="btn" href="#home">' + esc(ft("back")) + "</a></p></div>"));
+}
+
+/* ------------------------------------------------------------------ router */
+function route() {
+  var q = new URLSearchParams(location.search), h = String(location.hash || "").replace(/^#\/?/, "");
+  if (h !== "feedback" && q.get("farm") && q.get("w")) { workerPage(q.get("farm").toUpperCase(), q.get("w"), false); return; }
+  if (h !== "feedback" && (q.get("demo") === "worker" || h === "worker-demo" || h.indexOf("w-demo-") === 0)) {
+    if (!S.session) { S.session = { code: "DEMO1", token: "demo", demo: true }; store("saqi_session", S.session); }
+    workerPage("DEMO1", h.indexOf("w-demo-") === 0 ? h.slice(2) : "demo-worker-1", true); return;
+  }
+  document.documentElement.lang = S.lang; document.documentElement.dir = UI[S.lang].dir;
+  nav();
+  if (h.indexOf("farm=") === 0) { var code = h.slice(5).toUpperCase(); if (S.session && S.session.code === code) { location.replace("#farm"); return; } login(code); return; }
+  if (h === "feedback") { feedbackPage(); return; }
+  if (h === "new") { newSetup(); return; }
+  if (h === "login") { login(); return; }
+  if (h === "farm") { dashboard(); return; }
+  if (h === "demo") { S.session = { code: "DEMO1", token: "demo", demo: true }; store("saqi_session", S.session); location.replace("#farm"); return; }
+  home();
+}
+setLang(store("saqi_lang") || (/^ar/i.test(navigator.language || "") ? "ar" : "en"));
+S.session = store("saqi_session");
+if (S.session && S.session.demo === false && !API_URL) S.session = null;
+window.addEventListener("hashchange", function () { S.setup = /^#\/?new$/.test(location.hash) ? S.setup : null; route(); });
+route();
+})();
+</script>
+</body>
+</html>

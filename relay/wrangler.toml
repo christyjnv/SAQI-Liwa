@@ -1,0 +1,10 @@
+# Saqi WhatsApp relay (Cloudflare Workers, free plan).
+# Deploy from this folder:  npx wrangler deploy
+# Then add the four secrets (or use the Cloudflare dashboard → Settings → Variables and Secrets):
+#   npx wrangler secret put APPS_SCRIPT_URL
+#   npx wrangler secret put RELAY_SECRET
+#   npx wrangler secret put WA_VERIFY_TOKEN
+#   npx wrangler secret put WA_APP_SECRET
+name = "saqi-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
