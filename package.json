@@ -7,7 +7,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "node tools/build.js",
-    "test": "node tools/build.js && node --test tests/backend.test.js tests/soak.test.js tests/relay.test.js tests/voice.test.js",
+    "test": "node tools/build.js && node --test tests/backend.test.js tests/connect.test.js tests/soak.test.js tests/relay.test.js tests/voice.test.js",
     "test:browser": "node tools/build.js && node --test tests/frontend.test.js",
     "test:all": "npm test && npm run test:browser",
     "local": "node tools/build.js && node tests/serve.js",

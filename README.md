@@ -1,4 +1,6 @@
-# Saqi 💧 ساقي
+<p align="center"><img src="assets/logo.png" alt="Saqi logo" width="180"></p>
+
+# Saqi · ساقي
 
 **The right water for every date palm, every day — on the WhatsApp your farm workers already use. No sensors.**
 
@@ -26,6 +28,7 @@ The worker gets a WhatsApp message in **Urdu, Hindi, Bengali, Arabic or English*
 - [What is built and tested](#what-is-built-and-tested)
 - [Run it](#run-it)
 - [Repository map](#repository-map)
+- [Milestone 3: tested with real people](#milestone-3-tested-with-real-people)
 - [Team, honesty and credits](#team-honesty-and-credits)
 
 ## What happens on a farm day
@@ -61,8 +64,8 @@ Rules built into the day:
 - **Voice notes and colour-taped valves (🔵🔴🟢)** work for workers who read little, in Urdu, Hindi, Bengali, Arabic and English.
 
 **Proof (30).** In the repository today:
-- 35 automated tests (`npm test`) run the *real* backend against a fake WhatsApp that enforces Meta's rules (24-hour window, button and list limits, test-number allow-list, async failures) and against a fake clock that simulates whole farm days.
-- 7 browser tests check the web app on phone sizes in all 5 languages, including when storage, pop-ups or live weather are blocked.
+- 39 automated tests (`npm test`) run the *real* backend against a fake WhatsApp that enforces Meta's rules (24-hour window, button and list limits, test-number allow-list, async failures) and against a fake clock that simulates whole farm days. They also play a full **📲 Connect WhatsApp** setup against a fake Meta and a fake relay, including the usual mistakes.
+- 8 browser tests check the web app on phone sizes in all 5 languages, including the tester feedback page, and when storage, pop-ups or live weather are blocked.
 - Generated conversation transcripts.
 
 Field proof from a pilot farm goes in [`proof/`](proof/README.md), following [docs/PILOT_PLAN.md](docs/PILOT_PLAN.md). **We do not claim field results we do not have.**
@@ -74,7 +77,7 @@ Field proof from a pilot farm goes in [`proof/`](proof/README.md), following [do
 - Saqi is honest the other way too: big-crowned palms on hot days may be told to get *more*.
 
 **Sustainability (20).**
-- Running cost is zero: Google Apps Script, Google Sheets, GitHub Pages, a Cloudflare Worker (free plan), Open-Meteo (free for non-commercial use), and WhatsApp service messages (free inside the 24-hour window).
+- Free to run for the pilot: Google Apps Script, Google Sheets, GitHub Pages, a Cloudflare Worker (free plan), Open-Meteo (free for non-commercial use) and Meta's WhatsApp test number. On a real WhatsApp number, Meta's 2026 prices give 1,000 free replies a month per number, then a small charge per message ([details](docs/SUSTAINABILITY.md)).
 - The owner owns the data: one Google Sheet.
 - No hardware to break, steal or calibrate.
 
@@ -121,19 +124,20 @@ Why a relay: Meta needs a webhook that echoes its verification challenge and ans
 | Relay | `relay/worker.js` | Verification, HMAC-SHA256 signature check, fast 200, forward with retry |
 | Web app | `index.html` | Setup wizard with live estimates, dashboard (today, savings chart, people, problems, farm), worker page with timer, alarm and read-aloud in 5 languages, printable worker QR card, built-in demo. EN/AR with RTL |
 | Voice kit | `voice/`, `tools/voice.js` | 10 clips × 5 languages to record; the tool makes WhatsApp-ready OGG/Opus files and the manifest |
-| Tests | `tests/` | `npm test`: 35 tests (backend days, a randomized 3-day soak test, relay, voice). `npm run test:browser`: 7 Playwright tests, screenshots in `docs/screenshots/` |
+| Tests | `tests/` | `npm test`: 39 tests (backend days, the Connect WhatsApp setup, a randomized 3-day soak test, relay, voice). `npm run test:browser`: 8 Playwright tests, screenshots in `docs/screenshots/` |
 
 ## Run it
 
 - **Just look:** open `index.html` in a browser and press *Try the demo* (example farm, today's live weather).
 - **Everything on your laptop, no accounts:** `npm run local` runs the real backend with a fake WhatsApp. Messages are printed in the terminal.
 - **Tests:** `npm test` (Node 18+). Browser tests: `npm i -D playwright && npx playwright install chromium && npm run test:browser`.
-- **For real, on WhatsApp:** follow [docs/SETUP.md](docs/SETUP.md), about 60–90 minutes the first time, all free.
+- **For real, on WhatsApp:** follow [docs/SETUP.md](docs/SETUP.md), about 60 minutes the first time. The **📲 Connect WhatsApp** form in the Sheet sets up Meta's webhook itself and tests every link. Free with Meta's test number.
 
 ## Repository map
 
 ```
 index.html                 the web app (built; GitHub Pages serves it)
+assets/                    logo, icons and the link-preview picture (logo-original.png is the untouched file)
 backend/Code.gs            paste into Apps Script (built)      backend/appsscript.json
 relay/worker.js            paste into a Cloudflare Worker      relay/wrangler.toml
 voice/                     scripts.json (what to record), manifest.json, <lang>/<clip>.ogg
@@ -141,11 +145,22 @@ src/                       sources you edit: shared.js, backend/Code.gs, index.h
 tools/                     build.js, voice.js, transcript.js
 tests/                     fake Google, fake WhatsApp, day simulations, relay, voice, browser tests
 docs/                      SETUP, RESEARCH, CONVERSATIONS, WHATSAPP_TEMPLATES, EXISTING_SOLUTIONS,
-                           SUSTAINABILITY, PILOT_PLAN, PRIVACY, AI_TOOLS, DEMO_SCRIPT, screenshots/
+                           SUSTAINABILITY, PILOT_PLAN, MILESTONE_3, PRIVACY, AI_TOOLS, DEMO_SCRIPT, screenshots/
 partnership/  proof/       outreach kit and where field evidence goes
 ```
 
 Edit files in `src/`, then run `npm run build`. Never edit `backend/Code.gs` or `index.html` directly.
+
+## Milestone 3: tested with real people
+
+The working core (today's minutes from live weather → START and STOP → water used against the usual amount) was tried by these people. How we ran the sessions: [docs/MILESTONE_3.md](docs/MILESTONE_3.md). Their own words are in [`proof/feedback/`](proof/feedback/).
+
+| Tester (first name) | Who they are | How they relate to the problem | What they tried | Date | Recording |
+|---|---|---|---|---|---|
+| *[fill in after the session]* | | | | | |
+| *[fill in after the session]* | | | | | |
+
+What we changed after testing: *[fill in]*
 
 ## Team, honesty and credits
 
