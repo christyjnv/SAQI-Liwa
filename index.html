@@ -326,7 +326,7 @@ function sqNorm_(s) {
     .replace(/ک/g, "ك").replace(/[یے]/g, "ي").replace(/[ہۃھ]/g, "ه").replace(/ں/g, "ن").replace(/ۓ/g, "ي")
     .replace(/़/g, "").replace(/ँ/g, "ं")
     .replace(/[়ঁ]/g, "")
-    .replace(/[‌‍‎‏⁦‎‏U+2066-U+2069⁩]/g, "")
+    .replace(/[‌‍‎‏⁦‎‏-⁩]/g, "")
     .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ").trim();
   return s;
