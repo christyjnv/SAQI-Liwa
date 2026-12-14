@@ -160,7 +160,7 @@ function sqNorm_(s) {
     .replace(/ک/g, "ك").replace(/[یے]/g, "ي").replace(/[ہۃھ]/g, "ه").replace(/ں/g, "ن").replace(/ۓ/g, "ي")
     .replace(/़/g, "").replace(/ँ/g, "ं")
     .replace(/[়ঁ]/g, "")
-    .replace(/[‌‍‎‏⁦-⁩]/g, "")
+    .replace(/[\u200C\u200D\u200E\u200F\u2066-\u2069]/g, "")
     .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ").trim();
   return s;

@@ -8,9 +8,7 @@
 <meta name="description" content="Saqi tells Liwa date-farm workers on WhatsApp exactly how long to water each valve, from live weather and published date-palm research. No sensors. Text or voice, in 5 languages.">
 <meta name="theme-color" content="#1e6b43">
 <meta property="og:title" content="Saqi · ساقي — the right water for every date palm">
-<!-- Link preview picture: after deploying, put your GitHub username below and remove the comment marks, so WhatsApp shows the Saqi picture.
-<meta property="og:image" content="https://YOUR-USERNAME.github.io/saqi-liwa/assets/og-image.png">
--->
+<meta property="og:image" content="https://christyjnv.github.io/SAQI-Liwa/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Live weather + date-palm research + WhatsApp buttons in the worker's own language. No sensors.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -152,17 +150,30 @@ footer{padding:30px 0 50px;color:var(--ink2);font-size:14px}
   <span class="spacer"></span>
   <nav class="row" id="nav"></nav>
 </div></header>
+<div id="cfgNote" class="wrap noprint" hidden></div>
 <main id="app" class="wrap" tabindex="-1"></main>
 <footer class="wrap noprint" id="foot"></footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>
+/* ================= YOUR SETTINGS: the only lines you change =================
+   Keep the " quote marks around each value and the ; at the end of each line.
+   If something here is mistyped, Saqi still opens (as a demo) and a note at the top says what to fix. */
+var API_URL = "https://script.google.com/macros/s/AKfycbzha3o5QssVquQulBD4uNFLadfmnqWIB11VadvOI6_ytXb69TmD94bDw_3LsEmmVqVZHA/exec";   // your Apps Script web app address, ending in /exec (empty = demo only)
+var REPO_URL = "https://github.com/christyjnv/SAQI-Liwa";   // optional: your GitHub repository
+var TEAM_WHATSAPP = "+971 50 967 6893";   // optional: WhatsApp number that gets tester feedback when the backend is not connected
+var SETTINGS_OK = true;   // leave this line as it is
+/* ============================================================================ */
+</script>
+<script>
 (function () {
 "use strict";
-/* ======================= CONFIG — the only lines you change ======================= */
-var API_URL = "";   // your Apps Script web app address, ending in /exec   (empty = demo only)
-var REPO_URL = "";
-var TEAM_WHATSAPP = "";  // optional: the team's WhatsApp number that receives tester feedback when the backend is not connected, digits only, e.g. 971501234567  // optional: your GitHub repository, e.g. https://github.com/you/saqi-liwa
-/* ================================================================================ */
+/* The settings come from the small block above. A typo there must never blank the page. */
+var CFG_NOTE = "";
+var API_URL = typeof window.API_URL === "string" ? window.API_URL.trim() : "";
+var REPO_URL = typeof window.REPO_URL === "string" && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(window.REPO_URL.trim()) ? window.REPO_URL.trim() : "";
+var TEAM_WHATSAPP = typeof window.TEAM_WHATSAPP === "string" ? window.TEAM_WHATSAPP : "";
+if (window.SETTINGS_OK !== true) CFG_NOTE = "cfgTypo";
+else if (API_URL && !/^(https:\/\/script\.google\.com\/(a\/macros\/[^\/\s]+|macros)\/s\/[\w-]{20,}\/exec|http:\/\/127\.0\.0\.1:\d+\/macros\/s\/\w+\/exec)$/.test(API_URL)) { CFG_NOTE = "cfgUrl"; API_URL = ""; }
 
 /*@@SHARED@@*/
 
@@ -238,7 +249,7 @@ var UI = {
     people: "People on Saqi", noPeople: "Nobody has joined yet. Share the invite — each person joins by sending one WhatsApp message.", owner: "Owner", workerR: "Worker", last: "Last message {t}", never: "No message yet",
     reach: "🟢 Can receive messages now", noReach: "🟠 Must message Saqi first (WhatsApp 24-hour rule)", webOnly: "🌐 Web page only",
     remove: "Remove", confirmRemove: "Remove {n} from Saqi?", invite: "Invite a worker on WhatsApp", inviteLang: "Worker's language",
-    fbLink: "💬 Tester feedback", fbHome: "💬 Tried Saqi? Tell us what you think", copy: "Copy link", copied: "Copied ✓", noWa: "WhatsApp is not connected yet — use a personal web page instead (below).",
+    cfgTypo: "⚠️ For the site owner: the settings at the top of index.html have a typo (often a missing quote mark), so Saqi runs as a demo. Fix it on GitHub, then reload.", cfgUrl: "⚠️ For the site owner: API_URL at the top of index.html is not a real Apps Script address yet (it looks like https://script.google.com/macros/s/AKfy…/exec), so Saqi runs as a demo.", fbLink: "💬 Tester feedback", fbHome: "💬 Tried Saqi? Tell us what you think", copy: "Copy link", copied: "Copied ✓", noWa: "WhatsApp is not connected yet — use a personal web page instead (below).",
     webWorker: "Worker without WhatsApp", webWorkerHint: "A personal web page with the plan, START/STOP, a timer and an alarm.",
     workerNameL: "Worker's name", add: "Add", ownerHow: "To get reports on WhatsApp, send Saqi: OWNER {code} and your PIN",
     openB: "Open", noProblems: "No problems reported. 🎉", fixedL: "Fixed", markFixed: "Mark fixed", reopen: "Reopen",
@@ -252,7 +263,8 @@ var UI = {
     demoBanner: "Demo · example farm on this device", demoLive: "today's weather is live", demoNoLive: "live weather can't be reached here, so Saqi uses the monthly average", demoReset: "Reset demo", workerDemo: "📱 See the worker's phone",
     ok: "OK", cancel: "Cancel", close: "Close", printB: "🖨 Print", downloadB: "⬇ Download", csvTitle: "Water per day (CSV)", copyManual: "Copying is blocked here — select the text and copy it yourself:",
     exampleData: "Example data — not a real farm", notConnected: "The Saqi backend is not connected yet, so this runs as a demo. See docs/SETUP.md.",
-    workerPage: "Open worker page", minutesW: "min", litresW: "L", palmsW: "palms", perPalm: "per palm", lpmW: "L/min per palm"
+    workerPage: "Open worker page", waSend: "📲 Send on WhatsApp", sharePlan: "📲 Share today's plan on WhatsApp", shareHint: "Opens your own WhatsApp with the plan typed in: pick the worker or group and press send.",
+    planMsgTitle: "💧 Saqi – today's watering at {farm}", planMsgLine: "{dot} {zone}: {m} min ({l} L per palm){at}", planMsgAt: ", start {t}", planMsgRain: "{dot} {zone}: no watering today 🌧️", planMsgEnd: "Please close the valve on time and reply when done 🙏", minutesW: "min", litresW: "L", palmsW: "palms", perPalm: "per palm", lpmW: "L/min per palm"
   },
   ar: {
     dir: "rtl", other: "English", brandSub: "مساعد الري لمزارع النخيل في ليوا", skip: "انتقل إلى المحتوى",
@@ -273,7 +285,7 @@ var UI = {
     sources: "المعادلة والمصادر", weather: "بيانات الطقس: Open-Meteo.com · CC BY 4.0",
     demoNote: "النسخة التجريبية مزرعة مثال على جهازك، مع طقس اليوم عندما تكون التوقعات متاحة.",
     s1: "المزرعة", s2: "المحابس", s3: "مراجعة وإنشاء", next: "التالي", back: "رجوع",
-    farmName: "اسم المزرعة", ownerName: "اسم المالك", ownerPhone: "رقم واتساب المالك", phoneHint: "مع رمز الدولة، مثل ‎+971 50 123 4567",
+    farmName: "اسم المزرعة", ownerName: "اسم المالك", ownerPhone: "رقم واتساب المالك", phoneHint: "مع رمز الدولة، مثل \u200E+971 50 123 4567",
     email: "البريد الإلكتروني (للتنبيهات عندما لا يصلك واتساب)", ownerLang: "لغة رسائلك", summaryTime: "وقت التقرير المسائي",
     place: "أين تقع المزرعة؟", useGps: "📍 استخدم موقعي", lat: "خط العرض", lon: "خط الطول", gpsFail: "تعذّر قراءة موقعك — اختر مكانًا أو اكتب الأرقام.",
     ec: "ملوحة الماء (EC، ديسي سيمنز/م)", ecHelp: "لا تعرف؟ اختر الأقرب:", ecSweet: "عذب (أقل من 3)", ecSlight: "قليل الملوحة (3–8)", ecSalty: "مالح (8–15)", ecVery: "مالح جدًا (أكثر من 15)",
@@ -303,7 +315,7 @@ var UI = {
     planLine: "{m} دقيقة · {l} لتر لكل نخلة", usualLine: "المعتاد {m} دقيقة", by: "بواسطة {n}",
     sendNow: "أرسل الآن", startB: "ابدأ", stopB: "إيقاف", reportB: "أبلغ بالدقائق", skipB: "تخطَّ اليوم", whyB: "لماذا هذه الكمية؟",
     reportQ: "كم دقيقة اشتغل؟", noRuns: "لا ري اليوم. أضف المحابس من تبويب المزرعة.",
-    ex_et0: "الطقس: ETo ‏{e} ملم اليوم ({s})", ex_etc: "النخلة تستهلك 0.95 × الظل {li} × {e} ملم × {a} م² = {c} لتر",
+    ex_et0: "الطقس: ETo \u200F{e} ملم اليوم ({s})", ex_etc: "النخلة تستهلك 0.95 × الظل {li} × {e} ملم × {a} م² = {c} لتر",
     ex_fac: "+ 25% أمان + {k}% لغسل الملح = × {f} ← {n} لتر", ex_rain: "− المطر {r} لتر", ex_carry: "{c} لتر من أمس",
     ex_ramp: "حد التخفيض التدريجي: {r}% من المعتاد على الأقل", ex_min: "{p} لتر ÷ {q} لتر/دقيقة لكل نخلة = {m} دقيقة",
     kSaved: "الماء الموفَّر", kPct: "أقل من المعتاد", kDays: "أيام محسوبة", kUsed: "الماء المستخدم",
@@ -314,7 +326,7 @@ var UI = {
     people: "الأشخاص في ساقي", noPeople: "لم ينضم أحد بعد. شارك الدعوة — ينضم كل شخص بإرسال رسالة واتساب واحدة.", owner: "المالك", workerR: "عامل", last: "آخر رسالة {t}", never: "لا رسائل بعد",
     reach: "🟢 يمكنه استقبال الرسائل الآن", noReach: "🟠 يجب أن يراسل ساقي أولًا (قاعدة 24 ساعة في واتساب)", webOnly: "🌐 صفحة ويب فقط",
     remove: "حذف", confirmRemove: "حذف {n} من ساقي؟", invite: "ادعُ عاملًا على واتساب", inviteLang: "لغة العامل",
-    fbLink: "💬 رأي المختبِر", fbHome: "💬 جرّبت ساقي؟ شاركنا رأيك", copy: "انسخ الرابط", copied: "تم النسخ ✓", noWa: "واتساب غير متصل بعد — استخدم صفحة ويب شخصية بدلًا منه (بالأسفل).",
+    cfgTypo: "⚠️ لصاحب الموقع: في الإعدادات أعلى index.html خطأ كتابي (غالباً علامة تنصيص ناقصة)، لذلك يعمل ساقي كتجربة. صحّحه في GitHub ثم أعد تحميل الصفحة.", cfgUrl: "⚠️ لصاحب الموقع: قيمة API_URL أعلى index.html ليست عنوان Apps Script حقيقياً بعد (شكله https://script.google.com/macros/s/AKfy…/exec)، لذلك يعمل ساقي كتجربة.", fbLink: "💬 رأي المختبِر", fbHome: "💬 جرّبت ساقي؟ شاركنا رأيك", copy: "انسخ الرابط", copied: "تم النسخ ✓", noWa: "واتساب غير متصل بعد — استخدم صفحة ويب شخصية بدلًا منه (بالأسفل).",
     webWorker: "عامل بدون واتساب", webWorkerHint: "صفحة ويب شخصية فيها الخطة، ابدأ/إيقاف، مؤقت وتنبيه.",
     workerNameL: "اسم العامل", add: "أضف", ownerHow: "لتصلك التقارير على واتساب، أرسل إلى ساقي: OWNER {code} ثم رقمك السري",
     openB: "افتح", noProblems: "لا توجد مشاكل. 🎉", fixedL: "تم الإصلاح", markFixed: "تم الإصلاح", reopen: "أعد الفتح",
@@ -328,26 +340,32 @@ var UI = {
     demoBanner: "تجربة · مزرعة مثال على هذا الجهاز", demoLive: "طقس اليوم مباشر", demoNoLive: "الطقس المباشر غير متاح هنا، فيستخدم ساقي متوسط الشهر", demoReset: "أعد ضبط التجربة", workerDemo: "📱 شاهد هاتف العامل",
     ok: "تم", cancel: "إلغاء", close: "إغلاق", printB: "🖨 طباعة", downloadB: "⬇ تنزيل", csvTitle: "الماء اليومي (CSV)", copyManual: "النسخ غير مسموح هنا — حدّد النص وانسخه بنفسك:",
     exampleData: "بيانات مثال — ليست مزرعة حقيقية", notConnected: "خادم ساقي غير متصل بعد، لذلك تعمل الصفحة كتجربة. راجع docs/SETUP.md.",
-    workerPage: "افتح صفحة العامل", minutesW: "دقيقة", litresW: "لتر", palmsW: "نخلة", perPalm: "لكل نخلة", lpmW: "لتر/دقيقة لكل نخلة"
+    workerPage: "افتح صفحة العامل", waSend: "📲 أرسل عبر واتساب", sharePlan: "📲 شارك خطة اليوم عبر واتساب", shareHint: "يفتح واتساب الخاص بك والخطة مكتوبة: اختر العامل أو المجموعة واضغط إرسال.",
+    planMsgTitle: "💧 ساقي – ري اليوم في {farm}", planMsgLine: "{dot} {zone}: {m} دقيقة ({l} لتر لكل نخلة){at}", planMsgAt: "، يبدأ {t}", planMsgRain: "{dot} {zone}: لا ري اليوم 🌧️", planMsgEnd: "الرجاء إغلاق المحبس في الوقت والرد عند الانتهاء 🙏", minutesW: "دقيقة", litresW: "لتر", palmsW: "نخلة", perPalm: "لكل نخلة", lpmW: "لتر/دقيقة لكل نخلة"
   }
 };
 /* worker page text that is not already in the WhatsApp messages (SQ_T) */
 var WUI = {
   en: { fb: "💬 Give feedback", title: "Today's watering", starts: "Starts at {t}", closes: "Close at {t}", left: "Time left", closeNow: "Close the valve now!", read: "🔊 Read aloud",
     offline: "No internet — showing the last saved plan.", keep: "Keep this page open for the alarm — or use the WhatsApp reminders.", bad: "This link is not valid any more. Ask the farm owner for a new one.",
-    noWater: "No watering today", notWatered: "Not watered today", missed: "Missed", waiting: "Waiting for START", sec: "sec", back: "← Back", valve: "Valve" },
+    noWater: "No watering today", notWatered: "Not watered today", missed: "Missed", waiting: "Waiting for START", sec: "sec", back: "← Back", valve: "Valve",
+    invite: "Hello {name} 👋 This is your Saqi watering page. Open it every morning to see today's watering: {link}" },
   ar: { fb: "💬 شاركنا رأيك", title: "ري اليوم", starts: "يبدأ الساعة {t}", closes: "أغلق الساعة {t}", left: "الوقت المتبقي", closeNow: "أغلق المحبس الآن!", read: "🔊 اقرأ بصوت",
     offline: "لا يوجد إنترنت – أعرض آخر خطة محفوظة.", keep: "أبقِ الصفحة مفتوحة لسماع التنبيه – أو استخدم تذكيرات واتساب.", bad: "هذا الرابط لم يعد صالحًا. اطلب رابطًا جديدًا من صاحب المزرعة.",
-    noWater: "لا ري اليوم", notWatered: "بدون ري اليوم", missed: "لم يُسقَ", waiting: "بانتظار ابدأ", sec: "ثانية", back: "→ رجوع", valve: "المحبس" },
+    noWater: "لا ري اليوم", notWatered: "بدون ري اليوم", missed: "لم يُسقَ", waiting: "بانتظار ابدأ", sec: "ثانية", back: "→ رجوع", valve: "المحبس",
+    invite: "مرحباً {name} 👋 هذه صفحة الري الخاصة بك من ساقي. افتحها كل صباح لترى ري اليوم: {link}" },
   ur: { fb: "💬 اپنی رائے دیں", title: "آج کا پانی", starts: "{t} پر شروع", closes: "{t} پر بند کریں", left: "باقی وقت", closeNow: "ابھی والو بند کریں!", read: "🔊 آواز میں سنیں",
     offline: "انٹرنیٹ نہیں – آخری محفوظ پلان دکھا رہا ہوں۔", keep: "الارم کے لیے یہ صفحہ کھلا رکھیں – یا واٹس ایپ یاد دہانی استعمال کریں۔", bad: "یہ لنک اب درست نہیں۔ مالک سے نیا لنک لیں۔",
-    noWater: "آج پانی نہیں دینا", notWatered: "آج پانی نہیں دیا گیا", missed: "رہ گیا", waiting: "شروع کا انتظار", sec: "سیکنڈ", back: "→ واپس", valve: "والو" },
+    noWater: "آج پانی نہیں دینا", notWatered: "آج پانی نہیں دیا گیا", missed: "رہ گیا", waiting: "شروع کا انتظار", sec: "سیکنڈ", back: "→ واپس", valve: "والو",
+    invite: "السلام علیکم {name} 👋 یہ آپ کا ساقی پانی کا صفحہ ہے۔ آج کا پانی دیکھنے کے لیے اسے ہر صبح کھولیں: {link}" },
   hi: { fb: "💬 अपनी राय दें", title: "आज का पानी", starts: "{t} पर शुरू", closes: "{t} पर बंद करें", left: "बचा हुआ समय", closeNow: "अभी वाल्व बंद करें!", read: "🔊 सुनें",
     offline: "इंटरनेट नहीं – आख़िरी सेव किया प्लान दिखा रहा हूँ।", keep: "अलार्म के लिए यह पेज खुला रखें – या व्हाट्सऐप रिमाइंडर इस्तेमाल करें।", bad: "यह लिंक अब मान्य नहीं है। मालिक से नया लिंक लें।",
-    noWater: "आज पानी नहीं देना", notWatered: "आज पानी नहीं दिया गया", missed: "छूट गया", waiting: "शुरू का इंतज़ार", sec: "सेकंड", back: "← वापस", valve: "वाल्व" },
+    noWater: "आज पानी नहीं देना", notWatered: "आज पानी नहीं दिया गया", missed: "छूट गया", waiting: "शुरू का इंतज़ार", sec: "सेकंड", back: "← वापस", valve: "वाल्व",
+    invite: "नमस्ते {name} 👋 यह आपका Saqi पानी का पेज है। आज का पानी देखने के लिए इसे हर सुबह खोलें: {link}" },
   bn: { fb: "💬 মতামত দিন", title: "আজকের পানি", starts: "{t}-এ শুরু", closes: "{t}-এ বন্ধ করুন", left: "বাকি সময়", closeNow: "এখনই ভাল্ব বন্ধ করুন!", read: "🔊 শুনুন",
     offline: "ইন্টারনেট নেই – সর্বশেষ সংরক্ষিত পরিকল্পনা দেখাচ্ছি।", keep: "অ্যালার্মের জন্য এই পাতাটি খোলা রাখুন – অথবা হোয়াটসঅ্যাপ রিমাইন্ডার ব্যবহার করুন।", bad: "এই লিংকটি আর কাজ করে না। মালিকের কাছ থেকে নতুন লিংক নিন।",
-    noWater: "আজ পানি দিতে হবে না", notWatered: "আজ পানি দেওয়া হয়নি", missed: "বাদ পড়েছে", waiting: "শুরুর অপেক্ষায়", sec: "সেকেন্ড", back: "← ফিরে যান", valve: "ভাল্ব" }
+    noWater: "আজ পানি দিতে হবে না", notWatered: "আজ পানি দেওয়া হয়নি", missed: "বাদ পড়েছে", waiting: "শুরুর অপেক্ষায়", sec: "সেকেন্ড", back: "← ফিরে যান", valve: "ভাল্ব",
+    invite: "আসসালামু আলাইকুম {name} 👋 এটি আপনার সাকি পানির পাতা। আজকের পানি দেখতে প্রতিদিন সকালে এটি খুলুন: {link}" }
 };
 
 /* ------------------------------------------------------------------ helpers */
@@ -410,6 +428,15 @@ function clearTimers() { S.timers.forEach(function (x) { clearInterval(x); clear
 function setLang(L) { S.lang = UI[L] ? L : "en"; store("saqi_lang", S.lang); document.documentElement.lang = S.lang; document.documentElement.dir = UI[S.lang].dir; }
 function colourOf(c) { return sqColour_(c); }
 function zoneLabel(z, L) { return sqZoneLabel_({ colour: z.colour, zone_name: z.zone_name || z.name }, L || S.lang); }
+function waLink(phone, text) { return "https://wa.me/" + String(phone || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text); }
+function planText(d) {
+  var zones = {}; d.zones.forEach(function (z) { zones[z.zone_id] = z; });
+  var lines = d.runs.map(function (r) {
+    var z = zones[r.zone_id] || { colour: r.zone && r.zone.colour, zone_name: r.zone && r.zone.name }, v = { dot: colourOf(z.colour).dot, zone: zoneLabel(z), m: r.plan_min, l: n0(r.plan_l_palm), at: r.notify_at ? t("planMsgAt", { t: clock(r.notify_at) }) : "" };
+    return String(r.flags).indexOf("skipday") >= 0 ? t("planMsgRain", v) : t("planMsgLine", v);
+  });
+  return [t("planMsgTitle", { farm: d.farm.farm_name || d.farm.code })].concat(lines, ["", t("planMsgEnd")]).join("\n");
+}
 function repoLink(path) { return REPO_URL ? REPO_URL.replace(/\/$/, "") + "/blob/main/" + path : path; }
 
 /* talking to the backend (or to the built-in demo) */
@@ -559,6 +586,7 @@ function nav() {
     '<button class="btn small" data-act="lang" aria-label="Language">' + esc(t("other")) + "</button>";
   $("#brandSub").textContent = t("brandSub");
   $("#skip").textContent = t("skip");
+  var cn = $("#cfgNote"); cn.hidden = !CFG_NOTE; cn.innerHTML = CFG_NOTE ? '<p class="banner bad" role="alert" style="margin-top:12px">' + esc(t(CFG_NOTE)) + "</p>" : "";
   $("#foot").innerHTML = '<div class="row" style="justify-content:space-between"><span><img class="foot-mark" src="assets/favicon-32.png" alt=""> Saqi ' + esc(SQ_VERSION) + " · " + esc(t("weather")) + '</span><span class="row"><a href="#feedback">' + esc(t("fbLink")) + '</a><a href="' + esc(repoLink("docs/RESEARCH.md")) + '">' + esc(t("sources")) + "</a></span></div>";
 }
 function page(html) { clearTimers(); $("#app").innerHTML = html; window.scrollTo(0, 0); }
@@ -800,7 +828,8 @@ function tabToday() {
       (acts.length ? '<div class="row">' + acts.map(function (a) { return '<button class="btn small' + (a[0] === "stop" ? " danger" : a[0] === "start" ? " primary" : "") + '" data-act="run" data-run="' + esc(r.run_id) + '" data-do="' + a[0] + '">' + esc(a[1]) + "</button>"; }).join("") + "</div>" : "") +
       explain(r, z) + "</div></li>";
   }).join("") : "";
-  el.innerHTML = '<div class="stack">' + (d.farm.paused ? '<p class="banner">' + esc(t("paused")) + "</p>" : "") + wxHtml + '<div class="card">' + (runsHtml ? '<ul class="list">' + runsHtml + "</ul>" : '<p class="muted">' + esc(t("noRuns")) + "</p>") + '</div><p class="small muted">' + esc(t("updated", { t: clock(d.now) })) + "</p></div>";
+  el.innerHTML = '<div class="stack">' + (d.farm.paused ? '<p class="banner">' + esc(t("paused")) + "</p>" : "") + wxHtml + '<div class="card">' + (runsHtml ? '<ul class="list">' + runsHtml + "</ul>" : '<p class="muted">' + esc(t("noRuns")) + "</p>") + "</div>" +
+    (d.runs.length ? '<div class="card stack"><a class="btn primary" id="sharePlan" href="' + esc(waLink("", planText(d))) + '" target="_blank" rel="noopener">' + esc(t("sharePlan")) + '</a><p class="small muted" style="margin:0">' + esc(t("shareHint")) + "</p></div>" : "") + '<p class="small muted">' + esc(t("updated", { t: clock(d.now) })) + "</p></div>";
   weather(d.farm.lat || LIWA.lat, d.farm.lon || LIWA.lon).then(function (w) { var x = $("#wxNow"); if (x) x.innerHTML = w && w.current ? "<bdi dir=ltr>" + Math.round(w.current.temperature_2m) + "°C · " + Math.round(w.current.wind_speed_10m) + " km/h</bdi>" : "—"; });
 }
 function tabSavings() {
@@ -856,7 +885,8 @@ function tabTeam() {
     var wlink = c.token && c.role === "worker" ? S.demo ? "#w-" + c.token : base + "?farm=" + encodeURIComponent(d.farm.code) + "&w=" + encodeURIComponent(c.token) : "";
     return '<li class="row" style="justify-content:space-between;align-items:flex-start"><div><b>' + esc(c.name) + '</b> <span class="chip grey small">' + esc(t(c.role === "owner" ? "owner" : "workerR")) + "</span> " + esc(SQ_T[c.lang] ? SQ_T[c.lang].name : "") + " · " + (c.mode === "voice" ? "🔊" : c.mode === "both" ? "📝🔊" : "📝") +
       '<div class="small muted">' + (c.phone ? '<span dir="ltr">+' + esc(c.phone) + "</span> · " : "") + esc(c.last_in ? t("last", { t: new Date(c.last_in).toLocaleString(L === "ar" ? "ar-AE" : "en-GB", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }) }) : t("never")) + '</div><div class="small">' + esc(reach) + "</div>" +
-      (wlink ? '<div class="row small" style="margin-top:4px"><a href="' + esc(wlink) + '"' + (S.demo ? "" : ' target="_blank" rel="noopener"') + ">" + esc(t("workerPage")) + '</a><button class="btn small ghost" data-act="copy" data-text="' + esc(wlink) + '">' + esc(t("copy")) + "</button></div>" : "") +
+      (wlink ? '<div class="row small" style="margin-top:4px"><a href="' + esc(wlink) + '"' + (S.demo ? "" : ' target="_blank" rel="noopener"') + ">" + esc(t("workerPage")) + '</a><button class="btn small ghost" data-act="copy" data-text="' + esc(wlink) + '">' + esc(t("copy")) + "</button>" +
+      (S.demo ? "" : '<a class="btn small" href="' + esc(waLink(c.phone, fill((WUI[c.lang] || WUI.en).invite, { name: c.name, link: wlink }))) + '" target="_blank" rel="noopener">' + esc(t("waSend")) + "</a>") + "</div>" : "") +
       '</div><button class="btn small ghost" data-act="rmcontact" data-id="' + esc(c.id) + '" data-name="' + esc(c.name) + '">' + esc(t("remove")) + "</button></li>";
   }).join("");
   var inv = links.join ? '<div class="field"><span>' + esc(t("inviteLang")) + '</span><div class="seg" role="group">' + SQ_LANGS.map(function (l) { return '<button type="button" data-act="invlang" data-l="' + l + '" aria-pressed="' + (l === (S.invLang || "ur")) + '">' + esc(SQ_T[l].name) + "</button>"; }).join("") + "</div></div>" +
