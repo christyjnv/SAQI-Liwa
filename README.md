@@ -64,8 +64,8 @@ Rules built into the day:
 - **Voice notes and colour-taped valves (🔵🔴🟢)** work for workers who read little, in Urdu, Hindi, Bengali, Arabic and English.
 
 **Proof (30).** In the repository today:
-- 39 automated tests (`npm test`) run the *real* backend against a fake WhatsApp that enforces Meta's rules (24-hour window, button and list limits, test-number allow-list, async failures) and against a fake clock that simulates whole farm days. They also play a full **📲 Connect WhatsApp** setup against a fake Meta and a fake relay, including the usual mistakes.
-- 8 browser tests check the web app on phone sizes in all 5 languages, including the tester feedback page, and when storage, pop-ups or live weather are blocked.
+- 40 automated tests (`npm test`) run the *real* backend against a fake WhatsApp that enforces Meta's rules (24-hour window, button and list limits, test-number allow-list, async failures) and against a fake clock that simulates whole farm days. They also play a full **📲 Connect WhatsApp** setup against a fake Meta and a fake relay, including the usual mistakes.
+- 9 browser tests check the web app on phone sizes in all 5 languages, including the tester feedback page, and when storage, pop-ups or live weather are blocked.
 - Generated conversation transcripts.
 
 Field proof from a pilot farm goes in [`proof/`](proof/README.md), following [docs/PILOT_PLAN.md](docs/PILOT_PLAN.md). **We do not claim field results we do not have.**
@@ -122,9 +122,9 @@ Why a relay: Meta needs a webhook that echoes its verification challenge and ans
 | Shared core | `src/shared.js` | Water model, 131 messages × 5 languages (all checked against WhatsApp limits at build time), a command reader for 5 scripts and their digits |
 | Backend | `backend/Code.gs` | WhatsApp send/receive, 24-hour window, wake-up template, owner e-mail fallback, every-minute clock (opens nothing when idle), reminders, nudges, alerts, bottle test, problems with photo/voice forwarding, pause/resume, evening report, web API, PIN + signed sessions, rate limits, formula-injection-safe Sheets |
 | Relay | `relay/worker.js` | Verification, HMAC-SHA256 signature check, fast 200, forward with retry |
-| Web app | `index.html` | Setup wizard with live estimates, dashboard (today, savings chart, people, problems, farm), worker page with timer, alarm and read-aloud in 5 languages, printable worker QR card, built-in demo. EN/AR with RTL |
+| Web app | `index.html` | Setup wizard with live estimates, dashboard (today, savings chart, people, problems, farm), worker page with timer, alarm and read-aloud in 5 languages, printable worker QR card, 📲 share today's plan or a worker's page link through the owner's own WhatsApp (works even before Meta switches the number on), built-in demo. EN/AR with RTL |
 | Voice kit | `voice/`, `tools/voice.js` | 10 clips × 5 languages to record; the tool makes WhatsApp-ready OGG/Opus files and the manifest |
-| Tests | `tests/` | `npm test`: 39 tests (backend days, the Connect WhatsApp setup, a randomized 3-day soak test, relay, voice). `npm run test:browser`: 8 Playwright tests, screenshots in `docs/screenshots/` |
+| Tests | `tests/` | `npm test`: 40 tests (backend days, the Connect WhatsApp setup, a randomized 3-day soak test, relay, voice). `npm run test:browser`: 9 Playwright tests, screenshots in `docs/screenshots/` |
 
 ## Run it
 
