@@ -70,8 +70,9 @@ function build() {
     let html = read("src/index.html");
     if (!html.includes("/*@@SHARED@@*/") || !html.includes("/*@@QR@@*/")) throw new Error("src/index.html needs the /*@@SHARED@@*/ and /*@@QR@@*/ markers");
     html = html.replace("/*@@SHARED@@*/", () => block).replace("/*@@QR@@*/", () => read("src/qr.js"));
-    const js = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
-    try { new Function(js); } catch (e) { throw new Error("index.html has a JavaScript error: " + e.message); }
+    [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, i) => {
+      try { new Function(m[1]); } catch (e) { throw new Error("index.html script block " + (i + 1) + " has a JavaScript error: " + e.message); }
+    });
     write("index.html", html);
     out.push("index.html");
   }
