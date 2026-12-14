@@ -176,3 +176,26 @@ test("📲 Connect WhatsApp: warns about a token that expires soon and stops on 
   r = run({});
   assert.match(last(r).msg, /missing the permission whatsapp_business_management/);
 });
+
+test("📲 Connect WhatsApp: when Google hands Saqi the private /dev address, the owner pastes the real /exec one", () => {
+  const { w, meta, cf, run } = connectWorld();
+  const DEV = "https://script.google.com/macros/s/HEADDEPLOY/dev";
+  w.ctx.ScriptApp.getService = () => ({ getUrl: () => DEV });
+  let r = run({ token: meta.token, phoneId: "1111", appId: "777", appSecret: "APPSECRET" });
+  assert.match(last(r).msg, /private test address \(ending in \/dev\)/);
+  assert.match(last(r).fix, /Web app address box/);
+  r = run({ webAppUrl: "https://script.google.com/macros/s/TEST/dev" });
+  assert.match(last(r).msg, /must end in \/exec/);
+  assert.strictEqual(w.env.props.WEB_APP_URL, undefined, "a wrong address is not saved");
+  r = run({ webAppUrl: " " + EXEC + " " });
+  assert.strictEqual(last(r).s, "next", JSON.stringify(r.steps));
+  assert.strictEqual(r.cloudflare.APPS_SCRIPT_URL, EXEC, "Cloudflare gets the pasted /exec address");
+  assert.strictEqual(w.env.props.WEB_APP_URL, EXEC);
+  r = run({});
+  assert.strictEqual(r.cloudflare.APPS_SCRIPT_URL, EXEC, "the saved address is kept for the next run");
+  assert.ok(w.ctx.connectHtml_().includes('"webAppUrl":"' + EXEC + '"'), "the form shows the saved address");
+  Object.assign(cf, { RELAY_SECRET: r.cloudflare.RELAY_SECRET, WA_VERIFY_TOKEN: r.cloudflare.WA_VERIFY_TOKEN, WA_APP_SECRET: "APPSECRET" });
+  w.allow = ["971501234567"];
+  r = run({ relayUrl: RELAY, testNumber: "050 123 4567" });
+  assert.strictEqual(r.ok, true, JSON.stringify(r.steps, null, 1));
+});

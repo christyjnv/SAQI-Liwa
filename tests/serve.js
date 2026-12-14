@@ -47,7 +47,7 @@ function start(opts = {}) {
     const u = new URL(req.url, "http://x");
     if (u.pathname === "/" || u.pathname === "/index.html") {
       let html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-      if (!opts.demoOnly) html = html.replace('var API_URL = "";', `var API_URL = "http://127.0.0.1:${api.address().port}/macros/s/TEST/exec";`);
+      html = html.replace(/var API_URL = "[^"\n]*";/, opts.demoOnly ? 'var API_URL = "";' : `var API_URL = "http://127.0.0.1:${api.address().port}/macros/s/TEST/exec";`);
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(html); return;
     }
     const file = path.join(__dirname, "..", path.normalize(u.pathname).replace(/^(\.\.[/\\])+/, ""));

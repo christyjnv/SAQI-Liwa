@@ -66,6 +66,9 @@ test("demo dashboard: live-weather plan, explanation, savings chart and table", 
   await page.locator("details summary").first().click();
   const ex = await page.locator("details[open] .ex").textContent();
   assert.match(ex, /0\.95 × shade 0\.3/); assert.match(ex, /L\/min per palm/);
+  const share = decodeURIComponent((await page.getAttribute("#sharePlan", "href")).split("?text=")[1]);
+  assert.match(share, /^💧 Saqi – today's watering at /, "the owner can send today's plan through their own WhatsApp");
+  assert.strictEqual(share.split("\n").filter((l) => / min \(\d+ L per palm\)/.test(l)).length, 3, share);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-today.png"), fullPage: true });
   await page.click("[data-tab=savings]");
   await page.waitForSelector("#chartArea svg");
@@ -118,6 +121,10 @@ test("setup wizard creates a real farm on the backend, then the dashboard shows 
   await page.waitForSelector("text=Saleem");
   const link = await page.locator("a", { hasText: "Open worker page" }).first().getAttribute("href");
   assert.match(link, /\?farm=[A-Z2-9]{5}&w=[A-Z2-9]{12}$/);
+  const wa = await page.locator("a", { hasText: "Send on WhatsApp" }).first().getAttribute("href");
+  const waText = decodeURIComponent(wa.split("?text=")[1]);
+  assert.ok(wa.startsWith("https://wa.me/?text="), wa);
+  assert.ok(waText.includes(link) && waText.startsWith("السلام علیکم Saleem"), "the worker link goes out in the worker's language (Urdu by default)");
   await page.click("[data-act=logout]");
   await page.goto(server.url + "#/login");
   await page.fill("[name=code]", code); await page.fill("[name=pin]", "111111"); await page.click("#loginForm button");
@@ -256,6 +263,27 @@ test("tester feedback: saved to the Sheet, keeps answers across languages, opens
   assert.deepStrictEqual(o.errors, []);
   await o.ctx.close();
   off.close();
+});
+
+test("a typo in the settings never blanks the page: Saqi opens as a demo and says what to fix", async () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const cases = [
+    [html.replace(/var TEAM_WHATSAPP = "[^"\n]*";/, 'var TEAM_WHATSAPP = "+971 50 967 6893;'), /typo/],             // the real mistake: a missing quote mark
+    [html.replace(/var API_URL = "[^"\n]*";/, 'var API_URL = "https://script.google.com/macros/s/…/exec";'), /not a real Apps Script address/],
+  ];
+  for (const [bad, note] of cases) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const page = await ctx.newPage();
+    await page.route((u) => u.pathname === "/" || u.pathname.endsWith("/index.html"), (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: bad }));
+    await page.route("https://api.open-meteo.com/**", (r) => r.abort());
+    await page.goto(server.url);
+    await page.waitForSelector("h1");
+    assert.match(await page.textContent("h1"), /right water/, "the app still opens");
+    assert.match(await page.textContent("#cfgNote"), note);
+    await page.click("text=Try the demo");
+    await page.waitForSelector(".run");
+    await ctx.close();
+  }
 });
 
 test("clear help when Google asks for a login, and the page still works without live weather", async () => {
