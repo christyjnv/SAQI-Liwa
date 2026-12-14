@@ -26,7 +26,7 @@ There are two ways to show it. Do Plan B first, then add Plan A if there is time
 Meta's free test number can message **up to 5 phone numbers**. That is enough for the testers, but each one has to be added to the "To" list in Meta first (SETUP.md Part 3 · A, step 4).
 
 **Check that the core works before any tester sees it:**
-- [ ] The site opens at `https://YOUR-USERNAME.github.io/saqi-liwa/`, and the note "The Saqi backend is not connected yet" is gone.
+- [ ] The site opens at `https://christyjnv.github.io/SAQI-Liwa/`, and the note "The Saqi backend is not connected yet" is gone.
 - [ ] **Set up my farm** works and shows a farm code and a 6-digit PIN.
 - [ ] The **Today** tab shows minutes for each valve and today's weather (not "monthly average").
 - [ ] **People → Worker without WhatsApp** gives a worker page link; START and STOP work on it.
@@ -113,7 +113,7 @@ Then:
 
 ## 6. Written feedback
 
-- **On the website:** `https://YOUR-USERNAME.github.io/saqi-liwa/#feedback`, or the 💬 link on every page. The form asks for name, who they are, how they relate to watering palms, what they tried, ease (1 to 5), whether they would use it, what worked and what to change, plus a tick box for consent to share. Each answer lands in the Google Sheet tab **Feedback** with the date and time.
+- **On the website:** `https://christyjnv.github.io/SAQI-Liwa/#feedback`, or the 💬 link on every page. The form asks for name, who they are, how they relate to watering palms, what they tried, ease (1 to 5), whether they would use it, what worked and what to change, plus a tick box for consent to share. Each answer lands in the Google Sheet tab **Feedback** with the date and time.
 - **No backend yet?** The form turns the answers into a ready WhatsApp message. Put your number in `TEAM_WHATSAPP` near the top of `index.html` so it goes straight to you.
 - **Paper or a WhatsApp message is fine too.** What matters is name, who they are, how they relate to the problem, what they tried, what worked, what to change, and the date.
 - **Export for the judges:** Feedback tab → File → Download → CSV → save as `proof/feedback/2026-12-14_tester-feedback.csv`. Remove anyone who didn't tick "OK to share". Add a screenshot of the tab too.

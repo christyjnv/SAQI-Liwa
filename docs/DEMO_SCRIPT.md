@@ -9,7 +9,7 @@ Record on a phone, with the screen recording on. Use the test number, two phones
 | 0:35–1:20 | Worker phone, in Urdu: `JOIN` → language → plan message → ▶️ START → countdown → ⏰ close message → ⏹️ STOP → "you saved 14,208 L" | "The worker gets it on WhatsApp, in his language, as text or voice. Two taps measure the water. No sensors, no app." |
 | 1:20–1:40 | The voice note playing; a problem report with a photo reaching the owner | "Workers who read little get voice notes. Problems reach the owner with the photo." |
 | 1:40–2:10 | Owner phone: evening report in Arabic; web dashboard: *Why this amount?*, savings chart | "The owner sees each valve, the litres saved, and exactly how the amount was calculated." |
-| 2:10–2:35 | `npm test` passing; Check everything ✅ | "39 automated tests simulate whole farm days against WhatsApp's real rules, and even a full WhatsApp setup with the usual mistakes." |
+| 2:10–2:35 | `npm test` passing; Check everything ✅ | "40 automated tests simulate whole farm days against WhatsApp's real rules, and even a full WhatsApp setup with the usual mistakes." |
 | 2:35–3:00 | Cost table (free for the pilot); pilot plan; partnership kit | "The pilot costs nothing to run, the farm owns its data, and EAD or ICBA could run it for every farm in Al Dhafra." |
 
 Tips: speak slowly and show real taps rather than slides. If a pilot farm agreed, show 5 seconds of their real chat, with numbers hidden.

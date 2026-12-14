@@ -71,7 +71,7 @@ Do the parts in order. Saqi's **📲 Connect WhatsApp** form (Part 3) does the f
 
 Meta needs an address that answers at once and proves messages are really from Meta. Apps Script can't do either, so a tiny free Cloudflare Worker does it and passes messages on to Saqi.
 
-1. In the Sheet: **💧 Saqi → 3 · 📲 Connect WhatsApp.** Paste boxes 1–4 (access token, Phone number ID, App ID, App secret) and press **Connect and test**. Saqi checks them, finds your WhatsApp account and number by itself, and shows **4 values for Cloudflare**. Keep that window open.
+1. In the Sheet: **💧 Saqi → 3 · 📲 Connect WhatsApp.** Paste boxes 1–4 (access token, Phone number ID, App ID, App secret) and the **Web app address** (your Web app URL from Part 1, ending in `/exec`), then press **Connect and test**. Saqi checks them, finds your WhatsApp account and number by itself, and shows **4 values for Cloudflare**. Keep that window open.
 2. **dash.cloudflare.com** → sign up (free) → **Workers & Pages → Create → Start with Hello World** → name it `saqi-relay` → **Deploy**.
 3. **Edit code:** delete everything, paste [`relay/worker.js`](../relay/worker.js), and **Deploy**.
 4. **Settings → Variables and Secrets → Add:** add the 4 values from step 1 (`APPS_SCRIPT_URL`, `RELAY_SECRET`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET`), each as type **Secret**, then **Deploy**.
@@ -129,7 +129,7 @@ Run it again whenever something changes: a permanent token, a new Apps Script de
 | "Meta could not set the webhook" | Meta could not reach the relay yet | Wait a minute after **Deploy** in Cloudflare and press Connect again. By hand: App dashboard → WhatsApp → Configuration → Callback URL = relay address, Verify token = `WA_VERIFY_TOKEN`, then subscribe the `messages` field |
 | E-mail "not in your allowed list" (131030) | Test number, recipient not added | Meta → API Setup → To → add the number |
 | E-mail "token has expired" (190) | The 24-hour token | Make the permanent token (Part 3 · A, step 5) and run Connect WhatsApp with it |
-| Web app: "asks for a Google login" | Deployment access is not *Anyone* | Deploy → Manage deployments → Edit → Who has access: **Anyone** |
+| Web app: "asks for a Google login" | Deployment access is not *Anyone*, or Google gave Saqi the private `/dev` address | Deploy → Manage deployments → Edit → Who has access: **Anyone**. Copy the **Web app URL** (ends in `/exec`) into Connect WhatsApp's **Web app address** box |
 | Worker gets nothing in the morning | Clock not running, or the 24-hour window closed | Check everything → "Clock is running"; ask the worker to send *hi*. The wake-up template helps once Meta approves it |
 | Times are off by hours | Manifest not pasted | Paste `appsscript.json` (Part 1, step 3). The sheet's time zone must be Asia/Dubai |
 | Weather "monthly average" in messages | Open-Meteo unreachable | Nothing to do: Saqi recovers by itself and says so |
