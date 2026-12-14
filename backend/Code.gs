@@ -11,7 +11,7 @@
 
 /* ============================================================== 0. Settings & sheet layout */
 var SQ_TZ = "Asia/Dubai";
-var SQ_BUILD = "0dbf0e99e9";   // tools/build.js stamps a short code hash here; 📲 Connect WhatsApp compares it with the published web app
+var SQ_BUILD = "fa3ce94824";   // tools/build.js stamps a short code hash here; 📲 Connect WhatsApp compares it with the published web app
 var SQ_WINDOW_MS = 24 * 3600 * 1000;           // WhatsApp customer-service window
 var SQ_TERMINAL = { done: 1, reported: 1, skipped: 1, missed: 1, rain: 1, unconfirmed: 1 };
 var SQ_DEFAULT_PLACE = { lat: 23.1323, lon: 53.7966, name: "Mezaira'a, Liwa" };
@@ -1716,6 +1716,8 @@ function graphFix_(r) {
   if (c === 10 || c === 200 || c === 3) return "The token is missing a permission. Make it with whatsapp_business_messaging and whatsapp_business_management.";
   return "Copy the values again from Meta, then press Connect again.";
 }
+function webAppUrl_() { var u = ""; try { u = ScriptApp.getService().getUrl() || ""; } catch (e) { u = ""; } return u; }
+function execUrlOk_(u) { return /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[\w-]+\/exec$/.test(String(u)); }
 function webGet_(url) {
   try { var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true }); return { code: r.getResponseCode(), text: String(r.getContentText() || "") }; }
   catch (e) { return { code: 0, text: errText_(e) }; }
@@ -1768,12 +1770,16 @@ function waConnect_(inp, mode) {
   // 3 · the relay (Cloudflare Worker)
   var verify = prop_("WA_VERIFY_TOKEN");
   if (!verify && !check) { verify = rand_(24); setProp_("WA_VERIFY_TOKEN", verify); }
-  var exec = ""; try { exec = ScriptApp.getService().getUrl() || ""; } catch (e) { exec = ""; }
+  // Google's own getUrl() sometimes returns the private /dev address or another deployment, so the owner's pasted address wins.
+  var typed = val("webAppUrl"), exec = typed || prop_("WEB_APP_URL") || webAppUrl_();
+  if (typed && !execUrlOk_(typed)) { add("bad", "The web app address must end in /exec, like https://script.google.com/macros/s/…/exec", "Apps Script → Deploy → Manage deployments → copy the Web app URL into the Web app address box."); return out; }
+  if (typed && !check) setProp_("WEB_APP_URL", typed);
   out.cloudflare = { APPS_SCRIPT_URL: exec, RELAY_SECRET: prop_("RELAY_SECRET"), WA_VERIFY_TOKEN: verify, WA_APP_SECRET: appSecret };
-  if (!exec) { add("bad", "Saqi is not published as a web app yet.", "Apps Script → Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone). Then press Connect again."); return out; }
+  if (!exec) { add("bad", "Saqi is not published as a web app yet.", "Apps Script → Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone). Then copy its Web app URL into the Web app address box and press Connect again."); return out; }
+  if (/\/dev(\?|$)/.test(exec)) { add("bad", "Google gave Saqi its private test address (ending in /dev), which only works for you.", "Apps Script → Deploy → Manage deployments → copy the Web app URL (ending in /exec) into the Web app address box → Connect again."); return out; }
   if (!out.cloudflare.RELAY_SECRET) { add("bad", "RELAY_SECRET is missing.", "Run 💧 Saqi → 1 · Set up the sheets first."); return out; }
   var live = webGet_(exec + (exec.indexOf("?") < 0 ? "?" : "&") + "action=ping"), lj = null; try { lj = JSON.parse(live.text); } catch (e) { lj = null; }
-  if (!lj || lj.app !== "Saqi") { add("bad", "The web app does not answer like Saqi" + (/<html/i.test(live.text) ? ": it shows a Google login page." : " (" + (live.code || "no answer") + ")."), "Apps Script → Deploy → Manage deployments → ✏️ Edit → Who has access: Anyone → Deploy."); return out; }
+  if (!lj || lj.app !== "Saqi") { add("bad", "The web app does not answer like Saqi" + (/<html/i.test(live.text) ? ": it shows a Google login page." : " (" + (live.code || "no answer") + ")."), "Apps Script → Deploy → Manage deployments → ✏️ Edit → Who has access: Anyone → Deploy. Then copy the Web app URL shown there into the Web app address box (" + exec + " was checked) and press Connect again."); return out; }
   if (lj.build !== SQ_BUILD) { add("bad", "The web app still runs an older copy of Saqi's code, so messages would go to the old code.", "Apps Script → Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy. Then press Connect again."); return out; }
   if (!relay) { add("next", "Next: make the relay in Cloudflare with the 4 values below. Then paste its address (https://saqi-relay.….workers.dev) in box 5 and press Connect again.", "docs/SETUP.md Part 3, step B."); return out; }
   if (!/^https:\/\/[a-z0-9.-]+(\/[\w.\-\/]*)?$/i.test(relay)) { add("bad", "The relay address must look like https://saqi-relay.yourname.workers.dev", "Copy it from the Worker's page in Cloudflare."); return out; }
@@ -1867,7 +1873,7 @@ function wakeTemplates_(wabaId, token, check) {
   return { any: true, s: "ok", msg: msg, fix: "" };
 }
 function connectHtml_() {
-  var saved = { token: !!prop_("WA_TOKEN"), appSecret: !!prop_("WA_APP_SECRET"), phoneId: prop_("WA_PHONE_ID"), appId: prop_("WA_APP_ID"), wabaId: prop_("WA_WABA_ID"), relayUrl: prop_("RELAY_URL") };
+  var saved = { token: !!prop_("WA_TOKEN"), appSecret: !!prop_("WA_APP_SECRET"), phoneId: prop_("WA_PHONE_ID"), appId: prop_("WA_APP_ID"), wabaId: prop_("WA_WABA_ID"), relayUrl: prop_("RELAY_URL"), webAppUrl: prop_("WEB_APP_URL") };
   return SQ_CONNECT_HTML.replace("__SAVED__", JSON.stringify(saved).replace(/</g, "\\u003c"));
 }
 var SQ_CONNECT_HTML = '<!DOCTYPE html><html><head><base target="_top"><meta charset="utf-8"><style>' +
@@ -1888,6 +1894,7 @@ var SQ_CONNECT_HTML = '<!DOCTYPE html><html><head><base target="_top"><meta char
   '<label>4 · App secret <span class="saved" id="s_appSecret"></span><small>App settings → Basic → App secret → Show</small></label><input name="appSecret" type="password">' +
   '<label>5 · Relay address <span class="saved" id="s_relayUrl"></span><small>From Cloudflare, like https://saqi-relay.yourname.workers.dev. The first time, leave it empty: Saqi shows the 4 values the relay needs.</small></label><input name="relayUrl" placeholder="https://saqi-relay.….workers.dev">' +
   '<label>6 · Your WhatsApp number (optional)<small>Saqi sends you a test message. It must be in WhatsApp → API Setup → To.</small></label><input name="testNumber" placeholder="+971 50 123 4567">' +
+  '<label>Web app address <span class="saved" id="s_webAppUrl"></span><small>Apps Script → Deploy → Manage deployments → Web app URL (ends in /exec). Empty: Saqi asks Google, which is sometimes wrong.</small></label><input name="webAppUrl" placeholder="https://script.google.com/macros/s/…/exec">' +
   '<details><summary>WhatsApp Business Account ID (only if Saqi asks for it)</summary><input name="wabaId" inputmode="numeric" style="margin-top:6px"></details>' +
   '<button id="go" type="submit">Connect and test</button></form><div id="out"></div>' +
   '<script>var SAVED=__SAVED__,F=document.getElementById("f"),B=document.getElementById("go"),O=document.getElementById("out");' +
@@ -1981,7 +1988,7 @@ function checkSetup() {
   resetCache_();
   var out = [], ok = function (b, m) { out.push((b ? "✅ " : "❌ ") + m); };
   try { Object.keys(SQ_SHEETS).forEach(function (n) { if (!ss_().getSheetByName(n)) throw new Error(n); }); ok(true, "Sheets are ready"); } catch (e) { ok(false, "Sheets missing (" + errText_(e) + ") → run Set up"); }
-  var url = ""; try { url = ScriptApp.getService().getUrl() || ""; } catch (e) { url = ""; }
+  var url = prop_("WEB_APP_URL") || webAppUrl_();
   ok(!!url, url ? "Web app URL: " + url : "Not deployed as a web app yet (Deploy → New deployment → Web app)");
   ok(!!prop_("RELAY_SECRET"), "RELAY_SECRET for Cloudflare: " + (prop_("RELAY_SECRET") || "missing → run Set up"));
   if (waReady_()) {
@@ -2172,7 +2179,7 @@ function sqNorm_(s) {
     .replace(/ک/g, "ك").replace(/[یے]/g, "ي").replace(/[ہۃھ]/g, "ه").replace(/ں/g, "ن").replace(/ۓ/g, "ي")
     .replace(/़/g, "").replace(/ँ/g, "ं")
     .replace(/[়ঁ]/g, "")
-    .replace(/[‌‍‎‏⁦-⁩]/g, "")
+    .replace(/[\u200C\u200D\u200E\u200F\u2066-\u2069]/g, "")
     .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ").trim();
   return s;
