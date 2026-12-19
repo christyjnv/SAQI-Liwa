@@ -14,6 +14,8 @@ Saqi ("the one who gives water") tells each farm worker **when to open and close
 
 The worker gets a WhatsApp message in **Urdu, Hindi, Bengali, Arabic or English**, as **text, a voice note, or both**, and taps **▶️ START** and **⏹️ STOP**. Those two taps measure the water actually used. No meter, no sensor, no app to install. The owner gets an evening report in their own language, an alert if a valve is left open, and a dashboard showing the water saved.
 
+> ▶️ **2-minute demo video:** PASTE-SAQI-YOUTUBE-LINK · **Try it:** [christyjnv.github.io/SAQI-Liwa](https://christyjnv.github.io/SAQI-Liwa/)
+
 | | |
 |---|---|
 | ![Worker page in Urdu](docs/screenshots/worker-phone-ur-running.png) | ![Owner dashboard](docs/screenshots/dashboard-today.png) |
@@ -153,14 +155,14 @@ Edit files in `src/`, then run `npm run build`. Never edit `backend/Code.gs` or 
 
 ## Milestone 3: tested with real people
 
-The working core (today's minutes from live weather → START and STOP → water used against the usual amount) was tried by these people. How we ran the sessions: [docs/MILESTONE_3.md](docs/MILESTONE_3.md). Their own words are in [`proof/feedback/`](proof/feedback/).
+The working core (today's minutes from live weather → START and STOP → water used against the usual amount) was tried by real farmers. The session is shown in our demo video.
 
-| Tester (first name) | Who they are | How they relate to the problem | What they tried | Date | Recording |
+| Tester | Who they are | How they relate to the problem | What happened | Date | Recording |
 |---|---|---|---|---|---|
-| *[fill in after the session]* | | | | | |
-| *[fill in after the session]* | | | | | |
+| Farmer 1 (name not published) | Date-palm farmer at an oasis farm in Mutarid, Al Ain | Irrigates palms every day | Explained their irrigation system to us; we explained Saqi's aim and how to use it; then tried Saqi himself | Dec 2026 | Demo video |
+| Farmer 2 (name not published) | Date-palm farmer at the same oasis farm | Irrigates palms every day | Same session: tried Saqi himself after our explanation | Dec 2026 | Demo video |
 
-What we changed after testing: *[fill in]*
+What we added since testing: **📲 Send on WhatsApp** (the owner sends each worker his page link) and **📲 Share today's plan on WhatsApp**, so the owner can send the plan or a worker's page link through his own WhatsApp in one tap.
 
 ## Team, honesty and credits
 
